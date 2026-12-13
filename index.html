@@ -560,7 +560,7 @@ const CSS = `
    começava em cima da coluna de nomes, em vez de alinhada com as faixas */
 /* 186 da coluna de nomes menos os 18 de recuo do bloco das fases: assim a
    barra fica exatamente sob a faixa da série a que pertence */
-.fx-barra{position:relative;height:26px;margin:0 64px 8px 168px;background:var(--tinta3);border-radius:4px;}
+.fx-barra{position:relative;height:26px;margin:0 64px 8px 168px;background:var(--tinta3);border-radius:4px;overflow:hidden;}
 /* faixa fina logo acima das fases: onde estão as suas edições, no tempo */
 /* o que você tem: faixa clara na metade de baixo, sobre a cor da fase */
 .fx-meu{position:absolute;bottom:0;height:9px;background:rgba(255,255,255,.88);border-radius:2px;
@@ -1796,7 +1796,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.31", data: "03/11/2026", nota: "grupos de coleções (Novos 52, Absolute…) e capítulos digitais fora da numeração das séries" };
+const VERSAO = { numero: "3.34", data: "13/12/2026", nota: "restaurar backup também atualiza itens que já existem (parcelas, preços…)" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -2508,10 +2508,16 @@ function montarLinha(linha, series, eventos, eras) {
     .filter(Boolean)
     .map((se) => {
       const p = se.inicio ? periodoDoTexto(`${se.inicio} ${se.fimTexto || se.inicio}`) : null;
+      /* Período guardado que não fecha com as suas edições (a ficha já
+         avisa) não pode encolher a faixa: a JLA guardou 10/1994 como
+         estreia — a data da #0, que saiu no meio da série — e ia para
+         1994 no mapa, embora você tenha as edições de 1989. Nesse caso a
+         faixa cobre as duas coisas. */
+      const junta = p && se.periodoIncoerente && Number.isFinite(se.ini) && Number.isFinite(se.fim);
       return {
         ...se,
-        ini: p ? p.ini : se.ini,
-        fim: p ? p.fim : se.fim,
+        ini: p ? (junta ? Math.min(p.ini, se.ini) : p.ini) : se.ini,
+        fim: p ? (junta ? Math.max(p.fim, se.fim) : p.fim) : se.fim,
         // exige número de verdade: string vazia passava como período válido
         temPeriodo: !!(p || (Number.isFinite(se.ini) && Number.isFinite(se.fim))),
       };
@@ -6166,8 +6172,20 @@ function LinhaDoTempo({ linha, series, eventos, eras, aberta, fases, buscandoFas
      2025: mostrada na régua de 1937 a 2026, as fases viram um risco de dois
      pixels no canto. Com folga de um ano de cada lado para respirar. */
   const faixaAtiva = faixas.find((f) => f.id === aberta);
+  /* O período da faixa pode vir só das edições que você tem (quando a ficha
+     não guardou a estreia e o fim da série): na Justice League America eram
+     nove edições de 1994–95, e as fases de 1989 a 1993 caíam à esquerda da
+     régua, fora do quadro. A escala cobre a faixa e as fases juntas. */
+  const perFases = faixaAtiva && fases && Array.isArray(fases.lista)
+    ? fases.lista
+        .map((fa) => periodoDoTexto(`${fa.dataIni || ""} ${fa.dataFim || fa.dataIni || ""}`))
+        .filter((p) => p && Number.isFinite(p.ini) && Number.isFinite(p.fim))
+    : [];
   const janelaUsada = faixaAtiva
-    ? { ini: idxMes(anoDoIdx(faixaAtiva.ini) - 1, 1), fim: idxMes(anoDoIdx(faixaAtiva.fim) + 1, 12) }
+    ? {
+        ini: idxMes(anoDoIdx(Math.min(faixaAtiva.ini, ...perFases.map((p) => p.ini))) - 1, 1),
+        fim: idxMes(anoDoIdx(Math.max(faixaAtiva.fim, ...perFases.map((p) => p.fim))) + 1, 12),
+      }
     : janela;
 
   const larg = janelaUsada.fim - janelaUsada.ini + 1;
@@ -7949,7 +7967,23 @@ function Acervo() {
             const perm = await h.queryPermission({ mode: "readwrite" });
             if (perm === "granted") {
               try {
-                const doDisco = await lerArquivoDoDisco(h);
+                /* Sem prazo, um arquivo que não responde (pasta do Drive ou
+                   OneDrive sem sincronizar, arquivo gigante, gravação anterior
+                   presa) deixava o app parado em "Abrindo a estante…" para
+                   sempre. Passados 10 s, abre com os dados do navegador e
+                   desliga o arquivo nesta sessão, para não gravar por cima
+                   dele sem ter lido o que ele tem. */
+                const doDisco = await Promise.race([
+                  lerArquivoDoDisco(h),
+                  new Promise((_, nao) => setTimeout(() => nao(new Error("prazo")), 10000)),
+                ]).catch((e) => {
+                  if (e && e.message === "prazo") {
+                    setArquivo(null);
+                    avisar("O arquivo vinculado não respondeu em 10 s. Abri com os dados deste navegador; o arquivo ficou desligado até você recarregar.");
+                    return null;
+                  }
+                  throw e;
+                });
                 if (doDisco) {
                   ite = doDisco.itens;
                   col = doDisco.colecoes;
@@ -9490,6 +9524,66 @@ function Acervo() {
         const jaCol = new Set(colecoes.map((x) => x.id));
         const jaLista = new Set(listas.map((x) => x.id));
         const novos = lidos.itens.filter((x) => !jaTem.has(x.id));
+        /* Até a v3.33 a restauração só trazia o que faltava: um backup com
+           parcelas ou preços corrigidos dava "Nada novo", porque os itens já
+           existiam. Agora compara campo a campo (a nuvem devolve as chaves
+           em outra ordem, então não dá para comparar o texto inteiro) e
+           pergunta antes de substituir os que mudaram. */
+        const mesmoValor = (a, b) => {
+          const vazio = (v) => v === undefined || v === null || v === "";
+          if (vazio(a) && vazio(b)) return true;
+          if (a === b) return true;
+          if (typeof a !== "object" || typeof b !== "object" || !a || !b) return false;
+          if (Array.isArray(a) !== Array.isArray(b)) return false;
+          const ks = new Set([...Object.keys(a), ...Object.keys(b)]);
+          for (const k of ks) if (!mesmoValor(a[k], b[k])) return false;
+          return true;
+        };
+        const diferentes = (novo, atual) => {
+          const ks = new Set([...Object.keys(novo), ...Object.keys(atual)]);
+          return [...ks].filter((k) => !mesmoValor(novo[k], atual[k]));
+        };
+        const NOME_CAMPO = {
+          parcelas: "parcelas", parcelaFreq: "frequência das parcelas", parcelaInicio: "início das parcelas",
+          precoPago: "preço pago", aquisicao: "data da compra", lojaCompra: "loja", aCaminho: "a caminho",
+          lista: "estante/desejos", titulo: "título", volume: "volume", colecoes: "coleção", leitura: "leitura",
+          dataLeitura: "data de leitura", notas: "notas", isbn: "ISBN", capaUrl: "capa", nome: "nome", total: "total de volumes",
+        };
+        const atuaisItens = new Map(itens.map((x) => [x.id, x]));
+        const atuaisCols = new Map(colecoes.map((x) => [x.id, x]));
+        const mudItens = lidos.itens.filter((x) => atuaisItens.has(x.id) && diferentes(x, atuaisItens.get(x.id)).length);
+        const mudCols = lidos.colecoes.filter((x) => atuaisCols.has(x.id) && diferentes(x, atuaisCols.get(x.id)).length);
+        let nAtualizados = 0;
+        if (mudItens.length || mudCols.length) {
+          const conta = {};
+          for (const x of mudItens) for (const k of diferentes(x, atuaisItens.get(x.id))) conta[k] = (conta[k] || 0) + 1;
+          for (const x of mudCols) for (const k of diferentes(x, atuaisCols.get(x.id))) conta[k] = (conta[k] || 0) + 1;
+          const campos = Object.entries(conta).sort((a, b) => b[1] - a[1]).slice(0, 8)
+            .map(([k, n]) => `${NOME_CAMPO[k] || k} (${n})`).join(", ");
+          const qtos = [mudItens.length && `${mudItens.length} ${mudItens.length === 1 ? "item" : "itens"}`,
+                        mudCols.length && `${mudCols.length} ${mudCols.length === 1 ? "coleção" : "coleções"}`].filter(Boolean).join(" e ");
+          const exemplos = mudItens.slice(0, 4).map((x) => `• ${x.titulo}`).join("\n");
+          const ok = window.confirm(
+            `Este backup tem ${qtos} que já existem no acervo, mas com dados diferentes.\n\n` +
+            `O que muda: ${campos}.\n${exemplos ? `\n${exemplos}${mudItens.length > 4 ? "\n…" : ""}\n` : ""}\n` +
+            `Substituir pelos dados do backup? O que você alterou nesses itens depois de gerar o backup se perde ` +
+            `(a versão atual deles fica guardada neste navegador, por segurança).`
+          );
+          if (ok) {
+            try {
+              localStorage.setItem("acervo:antes-da-restauracao", JSON.stringify({
+                em: new Date().toISOString(),
+                itens: mudItens.map((x) => atuaisItens.get(x.id)),
+                colecoes: mudCols.map((x) => atuaisCols.get(x.id)),
+              }));
+            } catch (e) { /* sem espaço: segue, a pergunta já avisou */ }
+            const mi = new Map(mudItens.map((x) => [x.id, x]));
+            const mc = new Map(mudCols.map((x) => [x.id, x]));
+            if (mi.size) setItens((p) => p.map((x) => mi.get(x.id) || x));
+            if (mc.size) setColecoes((p) => p.map((x) => mc.get(x.id) || x));
+            nAtualizados = mi.size + mc.size;
+          }
+        }
         const novasCols = lidos.colecoes.filter((x) => !jaCol.has(x.id));
         const novasListas = lidos.listas.filter((x) => !jaLista.has(x.id));
         setItens((p) => [...novos, ...p]);
@@ -9555,6 +9649,7 @@ function Acervo() {
         }
         const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
         const partes = [
+          nAtualizados && `${nAtualizados} ${nAtualizados === 1 ? "registro atualizado" : "registros atualizados"}`,
           novos.length && plural(novos.length, "item", "itens"),
           novasCols.length && plural(novasCols.length, "coleção", "coleções"),
           novasListas.length && plural(novasListas.length, "lista", "listas"),
@@ -12712,8 +12807,14 @@ async function numerosDoHtmlDaCategoria(wiki, pagina) {
   if (!d) return [];
   const html = (d.parse && d.parse.text && d.parse.text["*"]) || "";
   const fora = new Set();
-  // "Série #12 (Janeiro, 1990)" e também os títulos dos links "Série Vol 1 12"
-  const re1 = /#(\d{1,7})\s*\(\s*[A-Za-z]+,?\s*\d{4}\s*\)/g;
+  /* "Série #12 (Janeiro, 1990)" e também os títulos dos links "Série Vol 1 12".
+     O "#12 (…)" precisa vir logo depois do nome da série: a página da
+     Justice League America mostra também a galeria dos Annuals, e
+     "Justice League America Annual #4 (April, 1990)" entrava como a #4 da
+     mensal — com as falsas #1 e #4 a #10 na frente, a estreia virava a
+     data da #0 (1994) em vez da #26 (1989). */
+  const nomeSerie = base.replace(/\s+Vol\s+\d+$/i, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re1 = new RegExp("(?:^|[^A-Za-z0-9])" + nomeSerie + "\\s*#(\\d{1,7})\\s*\\(\\s*[A-Za-z]+,?\\s*\\d{4}\\s*\\)", "g");
   /* "Série Vol 1 13 (Digital)" é capítulo digital, não edição: a Injustice
      Year Two tem 12 edições impressas e 24 capítulos, e a página da
      categoria lista os dois. Número seguido de parênteses não conta. */
