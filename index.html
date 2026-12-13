@@ -353,6 +353,11 @@ const CSS = `
 .btn-icone.ligado{border-color:rgba(79,201,139,.5);color:var(--verde);}
 .rod-arquivo{padding:2px 8px;border-radius:4px;background:rgba(79,201,139,.14);color:var(--verde);
   border:1px solid rgba(79,201,139,.3);}
+.lm-prev{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.lm-prev label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--papel2);margin-right:2px;}
+.lm-prev select{min-height:36px;padding:7px 10px;border-radius:8px;background:var(--tinta);border:1px solid var(--linha);color:var(--papel);}
+.lm-prev select:focus{border-color:var(--tinta4);outline:none;}
+.lm-prev select:disabled{opacity:.45;}
 .rod-arquivo.ruim{background:rgba(240,68,56,.14);color:var(--vermelho);border-color:rgba(240,68,56,.4);}
 .rod-nums{margin-left:auto;}
 @media (max-width:640px){ .rod-nums{margin-left:0;width:100%;} }
@@ -1796,7 +1801,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.35", data: "13/12/2026", nota: "alterações não enviadas à nuvem não são mais apagadas ao reabrir" };
+const VERSAO = { numero: "3.36", data: "13/12/2026", nota: "pré-venda e previsão marcadas à mão nos desejos (Mythos, mangás…)" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -3836,6 +3841,55 @@ function ModalParcelarLote({ itens, aoAplicar, aoFechar }) {
   );
 }
 
+function LancamentoManual({ item, aoAtualizar }) {
+  const modo = item.lancManual === "pre" || item.lancManual === "futuro" ? item.lancManual : "saiu";
+  const ano0 = new Date().getFullYear();
+  const anos = [];
+  for (let a = ano0 - 1; a <= ano0 + 3; a++) anos.push(a);
+  if (item.lancAno && !anos.includes(item.lancAno)) anos.push(item.lancAno);
+  const mudar = (campos) => aoAtualizar({ ...item, ...campos });
+  const escolherModo = (m) => mudar(m === "saiu"
+    ? { lancManual: null, lancMes: null, lancAno: null, lancQuinzena: null }
+    : { lancManual: m });
+  const prev = modo !== "saiu" ? (lancManual(item) || {}).previsao : null;
+  return (
+    <div className="compra-bloco">
+      <p className="secao-tit" style={{ margin: "0 0 8px" }}><Calendar size={12} /> Lançamento</p>
+      <div className="chips">
+        {[["saiu", "Já saiu"], ["pre", "Pré-venda"], ["futuro", "Ainda não anunciado"]].map(([k, r]) => (
+          <button key={k} type="button" className={`chip ${modo === k ? "ativo" : ""}`} aria-pressed={modo === k} onClick={() => escolherModo(k)}>{r}</button>
+        ))}
+      </div>
+      {modo !== "saiu" && (
+        <div className="lm-prev">
+          <label>Previsão</label>
+          <select value={item.lancMes || ""} onChange={(e) => mudar({ lancMes: Number(e.target.value) || null, lancQuinzena: e.target.value ? item.lancQuinzena : null })}>
+            <option value="">mês —</option>
+            {MESES_CURTOS.map((m, k) => <option key={m} value={k + 1}>{m}</option>)}
+          </select>
+          <select value={item.lancAno || ""} onChange={(e) => mudar({ lancAno: Number(e.target.value) || null })}>
+            <option value="">ano —</option>
+            {anos.sort().map((a) => <option key={a} value={a}>{a}</option>)}
+          </select>
+          <select value={item.lancQuinzena || ""} disabled={!item.lancMes}
+                  onChange={(e) => mudar({ lancQuinzena: Number(e.target.value) || null })}>
+            <option value="">quinzena —</option>
+            <option value="1">1ª quinzena</option>
+            <option value="2">2ª quinzena</option>
+          </select>
+        </div>
+      )}
+      <p className="dica" style={{ margin: "6px 0 0" }}>
+        {modo === "saiu"
+          ? "Para lançamentos que a leitura da Panini não acompanha (Mythos, mangás…). Marcado aqui, o volume deixa de aparecer como “já saiu, falta comprar” nas coleções."
+          : prev
+          ? `Aparece como ${modo === "pre" ? "pré-venda" : "não lançado"} · previsão: ${prev.longo}.`
+          : `Aparece como ${modo === "pre" ? "pré-venda" : "não lançado"}, sem data.`}
+      </p>
+    </div>
+  );
+}
+
 function CompraACaminho({ item, lojas, aoAtualizar, aoChegou }) {
   const [editando, setEditando] = useState(false);
   const [data, setData] = useState("");
@@ -5233,7 +5287,7 @@ function Formulario({ inicial, capaAtual, colecoes, sugestoesOrig, aoAbrirLote, 
 /* ══════════════════════════════════════════════════════════════
    DETALHE — ficha completa, lombadas clicáveis e preços
    ══════════════════════════════════════════════════════════════ */
-function Detalhe({ item, capaSrc, colecoes, navLista, capasPers, aoAbrirPersonagem, aoFechar, aoEditar, aoRemover, aoAtualizar, aoMover, aoNavegar, aoAbrirColecao, lojas }) {
+function Detalhe({ item, lancPanini, capaSrc, colecoes, navLista, capasPers, aoAbrirPersonagem, aoFechar, aoEditar, aoRemover, aoAtualizar, aoMover, aoNavegar, aoAbrirColecao, lojas }) {
   const [abaOrig, setAbaOrig] = useState(0);
   const [verEds, setVerEds] = useState(null);
   const [buscaIsbn, setBuscaIsbn] = useState(false);
@@ -5379,6 +5433,11 @@ function Detalhe({ item, capaSrc, colecoes, navLista, capasPers, aoAbrirPersonag
 
           {item.lista === "desejos" && (
             <CompraACaminho item={item} lojas={lojas || []} aoAtualizar={aoAtualizar} aoChegou={aoMover} />
+          )}
+
+          {/* com dados da Panini para este item, a previsão automática vale */}
+          {item.lista === "desejos" && !item.aCaminho && !lancPanini && (
+            <LancamentoManual item={item} aoAtualizar={aoAtualizar} />
           )}
 
           {item.lista === "estante" && (
@@ -5779,8 +5838,8 @@ function Card({ item, capaSrc, colecoes, aoAbrir, indice, selecao, selecionado, 
         {desejo && !item.aCaminho && abaixoDoAlvo && <span className="selo alvo">{brl(melhor)}</span>}
         {desejo && !item.aCaminho && !abaixoDoAlvo && lanc && (
           <span className={`selo ${lanc.estado === "a-venda" ? "lanc-venda" : "lanc-pre"}`}
-                title={`Panini: ${lanc.titulo}${lanc.previsao ? ` · previsão: ${lanc.previsao.longo}` : ""}`}>
-            {lanc.estado === "a-venda" ? "À venda" : `Pré-venda${lanc.previsao ? ` · ${lanc.previsao.sit}` : ""}`}
+                title={`${lanc.manual ? "Marcado por você" : `Panini: ${lanc.titulo}`}${lanc.previsao ? ` · previsão: ${lanc.previsao.longo}` : ""}`}>
+            {lanc.estado === "a-venda" ? "À venda" : `${lanc.manual === "futuro" ? "Não lançado" : "Pré-venda"}${lanc.previsao ? ` · ${lanc.previsao.sit}` : ""}`}
           </span>
         )}
         {desejo && !item.aCaminho && !abaixoDoAlvo && !lanc && <span className="selo desejo">Quero</span>}
@@ -8580,9 +8639,10 @@ function Acervo() {
     () => montarLancamentos(lanc.dados, itens, colecoes, vincPanini),
     [lanc.dados, itens, colecoes, vincPanini]
   );
+  const lancDeItem = useCallback((i) => infoLanc.porDesejo.get(i.id) || lancManual(i), [infoLanc]);
   const situacaoCols = useMemo(
-    () => situacaoDasColecoes(colecoes, itens, (i) => infoLanc.porDesejo.get(i.id)),
-    [colecoes, itens, infoLanc]
+    () => situacaoDasColecoes(colecoes, itens, lancDeItem),
+    [colecoes, itens, lancDeItem]
   );
   const lancLidoEm = lanc.dados && lanc.dados.gerado_em
     ? new Date(lanc.dados.gerado_em).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
@@ -8698,6 +8758,7 @@ function Acervo() {
       lista: destino,
       aCaminho: false, // chegou (ou voltou a ser só desejo); a data do pedido vira a aquisição
       aquisicao: destino === "estante" && !item.aquisicao ? hoje() : item.aquisicao,
+      ...(destino === "estante" ? { lancManual: null, lancMes: null, lancAno: null, lancQuinzena: null } : {}),
     });
     setAba(destino);
     avisar(destino === "estante" ? "Movido para a estante." : "Movido para a lista de desejos.");
@@ -11039,7 +11100,7 @@ function Acervo() {
                   selecao={modoSelecao}
                   selecionado={selecionados.has(it.id)}
                   aoAlternarSelecao={() => alternarSelecao(it.id)}
-                  lanc={infoLanc.porDesejo.get(it.id)}
+                  lanc={lancDeItem(it)}
                 />
               ))}
 
@@ -11207,6 +11268,7 @@ function Acervo() {
       {aberto && !editando && (
         <Detalhe
           item={aberto}
+          lancPanini={infoLanc.porDesejo.get(aberto.id)}
           capaSrc={capaDe(aberto)}
           colecoes={colecoes}
           navLista={navLista}
@@ -11284,7 +11346,7 @@ function Acervo() {
           aoNovoVolume={novoVolume}
           aoEscolherParaVolume={escolherParaVolume}
           aoDesejarLacunas={desejarLacunas}
-          lancDe={(i) => infoLanc.porDesejo.get(i.id)}
+          lancDe={lancDeItem}
           aoAjustar={ajustarColecao}
         />
       )}
@@ -11778,6 +11840,19 @@ const rotuloChaveLanc = (c) => ({
   txt: `${MESES_LANC[(c % 100) - 1].replace("marco", "março")} de ${Math.floor(c / 100)}`,
   curto: `${MESES_CURTOS[(c % 100) - 1]}/${String(Math.floor(c / 100)).slice(2)}`,
 });
+/* Lançamento marcado à mão num desejo (Mythos, mangás, o que a leitura da
+   Panini não cobre). Vira o mesmo objeto que a Panini produz, para o card,
+   as coleções e o checklist tratarem os dois do mesmo jeito. */
+function lancManual(i) {
+  if (!i || i.lista !== "desejos" || (i.lancManual !== "pre" && i.lancManual !== "futuro")) return null;
+  const previsao = previsaoLanc({
+    estado: "pre-venda",
+    envio_ano: i.lancAno || null, envio_mes: i.lancMes || null, envio_quinzena: i.lancQuinzena || null,
+    ano: i.lancAno || null,
+  });
+  return { id: `manual:${i.id}`, manual: i.lancManual, estado: "pre-venda", titulo: i.titulo, previsao };
+}
+
 function previsaoLanc(p) {
   if (!p) return null;
   let a = Number(p.envio_ano) || null;
