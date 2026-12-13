@@ -1796,7 +1796,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.34", data: "13/12/2026", nota: "restaurar backup também atualiza itens que já existem (parcelas, preços…)" };
+const VERSAO = { numero: "3.35", data: "13/12/2026", nota: "alterações não enviadas à nuvem não são mais apagadas ao reabrir" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -6866,6 +6866,25 @@ const ROTULO_ABA = {
   personagens: "Personagens", listas: "Listas", relatorios: "Relatórios", lancamentos: "Lançamentos",
 };
 
+/* Alterações que ainda não chegaram à nuvem ficam anotadas no aparelho.
+   Antes, ao reabrir, a nuvem com o mesmo número de itens substituía o que
+   estava aqui sem perguntar — e horas de parcelas lançadas sumiam quando a
+   gravação na nuvem não tinha acontecido (sem sessão, leitura que falhou,
+   envio recusado). Com a anotação, o app sabe que tem trabalho não enviado. */
+const CHAVE_PENDENTE = "acervo:nuvem-pendente";
+const lerPendente = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE_PENDENTE) || "null");
+    return v && Array.isArray(v.partes) ? v : { partes: [], desde: null };
+  } catch { return { partes: [], desde: null }; }
+};
+const gravarPendente = (partes, desde) => {
+  try {
+    if (partes.length) localStorage.setItem(CHAVE_PENDENTE, JSON.stringify({ partes, desde: desde || new Date().toISOString() }));
+    else localStorage.removeItem(CHAVE_PENDENTE);
+  } catch {}
+};
+
 const ROTULO_PARTE = {
   itens: "títulos", colecoes: "coleções", listas: "listas", series: "séries",
   eventos: "eventos", eras: "eras", personagens: "personagens",
@@ -6910,11 +6929,13 @@ function PortaDeEntrada({ ocupado, aoEntrar, aoSeguirSemNuvem }) {
   );
 }
 
-function EscolherLado({ nuvem: cN, local: cL, aoUsarNuvem, aoUsarLocal, aoFechar }) {
+function EscolherLado({ nuvem: cN, local: cL, pendente, aoUsarNuvem, aoUsarLocal, aoFechar }) {
   const linhas = Object.keys(ROTULO_PARTE).filter((k) => (cN[k] || 0) !== (cL[k] || 0));
   const somaN = Object.values(cN).reduce((a, b) => a + b, 0);
   const somaL = Object.values(cL).reduce((a, b) => a + b, 0);
-  const nuvemMaior = somaN > somaL;
+  const temPend = pendente && pendente.partes && pendente.partes.length > 0;
+  const nuvemMaior = temPend ? false : somaN > somaL;
+  const desde = temPend && pendente.desde ? new Date(pendente.desde) : null;
 
   return (
     <Modal
@@ -6936,8 +6957,17 @@ function EscolherLado({ nuvem: cN, local: cL, aoUsarNuvem, aoUsarLocal, aoFechar
         </>
       }
     >
-      <p className="dica" style={{ marginTop: 0 }}>
-        {nuvemMaior
+      {temPend && (
+        <p className="dica" style={{ marginTop: 0, color: "var(--papel)" }}>
+          <b>Este aparelho tem alterações que não chegaram à nuvem</b> ({pendente.partes.map((k) => ROTULO_PARTE[k] || k).join(", ")}
+          {desde ? `, desde ${desde.toLocaleDateString("pt-BR")} às ${desde.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : ""}).
+          {" "}"Enviar o daqui" guarda esse trabalho na nuvem. "Trazer da nuvem" descarta o que foi feito aqui.
+        </p>
+      )}
+      <p className="dica" style={{ marginTop: temPend ? 8 : 0 }}>
+        {temPend
+          ? "Só escolha trazer da nuvem se você mexeu em outro aparelho depois disso e quer ficar com aquilo."
+          : nuvemMaior
           ? "A nuvem tem mais coisas que este aparelho — provavelmente você mexeu em outro lugar."
           : "Este aparelho tem mais coisas que a nuvem — provavelmente você mexeu aqui sem estar conectado."}
         {" "}Nada foi alterado ainda. Escolhendo um lado, o outro é substituído.
@@ -8005,6 +8035,8 @@ function Acervo() {
         }
 
         if (!vivo) return;
+        /* o que veio do armazenamento não é alteração: não marca para envio */
+        jaSalvo.current = { itens: ite, colecoes: col, listas: lst, series: ser, eventos: evt, eras: era, personagens: per, linhasTempo: lt, gruposSerie: gs, panini: vp };
         setItens(ite);
         setMetaSeries(ser);
         setEventos(evt);
@@ -8046,6 +8078,32 @@ function Acervo() {
   const [nuvemOcupada, setNuvemOcupada] = useState("");
   const [nuvemEm, setNuvemEm] = useState(null);
   const partesSujas = useRef(new Set());
+  /* referências do que veio do disco ou da nuvem: igual a isso não é alteração */
+  const jaSalvo = useRef({});
+  /* partes alteradas que a nuvem ainda não confirmou — sobrevive a recarregar */
+  const pendente = useRef(lerPendente());
+  const pendenteAoAbrir = useRef(lerPendente());
+  const [pendInfo, setPendInfo] = useState(() => lerPendente());
+  const [erroNuvem, setErroNuvem] = useState("");
+  const marcarSuja = useCallback((parte, valor) => {
+    if (jaSalvo.current[parte] === valor) return;
+    partesSujas.current.add(parte);
+    const P = pendente.current;
+    if (!P.partes.includes(parte)) {
+      pendente.current = { partes: [...P.partes, parte], desde: P.desde || new Date().toISOString() };
+      gravarPendente(pendente.current.partes, pendente.current.desde);
+      setPendInfo(pendente.current);
+    }
+  }, []);
+  const confirmarEnvio = useCallback((parte) => {
+    if (partesSujas.current.has(parte)) return;   // mudou de novo durante o envio
+    const P = pendente.current;
+    if (!P.partes.includes(parte)) return;
+    const resto = P.partes.filter((x) => x !== parte);
+    pendente.current = { partes: resto, desde: resto.length ? P.desde : null };
+    gravarPendente(resto, pendente.current.desde);
+    setPendInfo(pendente.current);
+  }, []);
 
   /* Sessão guardada pelo próprio Supabase: reabrindo o app, você continua
      conectado sem digitar nada. */
@@ -8208,6 +8266,10 @@ function Acervo() {
         await gravarNaNuvem(parte, valorDaParte(parte) || []);
       }
       partesSujas.current.clear();
+      pendente.current = { partes: [], desde: null };
+      gravarPendente([], null);
+      setPendInfo(pendente.current);
+      setErroNuvem("");
       setNuvemEm(new Date());
       avisar("Acervo enviado para a nuvem.");
     } catch (e) {
@@ -8236,6 +8298,12 @@ function Acervo() {
   }), [itens, colecoes, listas, metaSeries, eventos, eras, metaPers, linhasTempo, gruposSerie, vincPanini]);
 
   const aplicarDaNuvem = useCallback((d) => {
+    /* o que veio da nuvem não volta para ela nem conta como pendente */
+    jaSalvo.current = { ...jaSalvo.current };
+    for (const k of PARTES) if (d[k]) jaSalvo.current[k] = d[k];
+    pendente.current = { partes: [], desde: null };
+    gravarPendente([], null);
+    setPendInfo(pendente.current);
     if (d.itens) setItens(d.itens);
     if (d.colecoes) setColecoes(d.colecoes);
     if (d.listas) setListas(d.listas);
@@ -8278,10 +8346,11 @@ function Acervo() {
 
       // iguais em tudo: segue com o que está na nuvem, em silêncio
       const iguais = PARTES.every((k) => daNuvem[k] === local[k]);
-      if (iguais) { aplicarDaNuvem(d); setNuvemOcupada(""); return "iguais"; }
+      const pend = pendente.current.partes.length ? pendente.current : null;
+      if (iguais && !pend) { aplicarDaNuvem(d); setNuvemOcupada(""); return "iguais"; }
 
       setNuvemOcupada("");
-      setConflito({ dados: d, nuvem: daNuvem, local });
+      setConflito({ dados: d, nuvem: daNuvem, local, pendente: pend });
       return "conflito";
     } catch (e) {
       avisar(`Não consegui ler da nuvem: ${String(e.message || e).slice(0, 80)}`);
@@ -8290,36 +8359,48 @@ function Acervo() {
     }
   }, [contarLocal, aplicarDaNuvem, avisar]);
 
+  const [tentaLer, setTentaLer] = useState(0);
   useEffect(() => {
     if (!sessao || !carregado.current || jaPuxou.current) return;
     jaPuxou.current = true;
     puxarDaNuvem().then((r) => {
+      if (r === "erro") {
+        /* sem a leitura nada sobe para a nuvem: tenta de novo em 1 minuto,
+           e o rodapé mostra que está salvando só aqui */
+        setErroNuvem("a nuvem não respondeu à leitura — salvando só neste aparelho");
+        setTimeout(() => { jaPuxou.current = false; setTentaLer((n) => n + 1); }, 60000);
+        return;
+      }
       if (r === "nuvem-vazia" || r === "nuvem-vazia-com-local") {
         // não trava: deixa tentar de novo pelo painel
         jaPuxou.current = false;
         avisar(`A nuvem respondeu vazia (${ultimaLeitura.current}). Nada foi apagado — tente “Trazer da nuvem” no painel.`);
       }
     });
-  }, [sessao, puxarDaNuvem, avisar]);
+  }, [sessao, puxarDaNuvem, avisar, tentaLer]);
 
   /* Marca o que mudou e grava só essas partes, um segundo depois da última
      alteração — gravar tudo a cada tecla mandaria 2 MB por vez. */
-  useEffect(() => { if (carregado.current) partesSujas.current.add("itens"); }, [itens]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("colecoes"); }, [colecoes]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("listas"); }, [listas]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("series"); }, [metaSeries]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("eventos"); }, [eventos]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("eras"); }, [eras]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("personagens"); }, [metaPers]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("linhasTempo"); }, [linhasTempo]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("gruposSerie"); }, [gruposSerie]);
-  useEffect(() => { if (carregado.current) partesSujas.current.add("panini"); }, [vincPanini]);
+  useEffect(() => { if (carregado.current) marcarSuja("itens", itens); }, [itens, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("colecoes", colecoes); }, [colecoes, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("listas", listas); }, [listas, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("series", metaSeries); }, [metaSeries, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("eventos", eventos); }, [eventos, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("eras", eras); }, [eras, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("personagens", metaPers); }, [metaPers, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("linhasTempo", linhasTempo); }, [linhasTempo, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("gruposSerie", gruposSerie); }, [gruposSerie, marcarSuja]);
+  useEffect(() => { if (carregado.current) marcarSuja("panini", vincPanini); }, [vincPanini, marcarSuja]);
 
   useEffect(() => {
     /* Só depois de a leitura TERMINAR. Antes bastava ela ter começado, e a
        gravação automática subia o estado vazio do carregamento por cima do
        que estava na nuvem — foi assim que o acervo lá foi zerado. */
     if (!sessao || !carregado.current || !leituraOk.current) return;
+    /* com a escolha "nuvem ou aqui" em aberto, não envia nada: antes, mexer
+       em qualquer coisa com a janela fechada em "decidir depois" subia o
+       acervo daqui por cima da nuvem */
+    if (conflito) return;
     const t = setTimeout(async () => {
       const sujas = [...partesSujas.current];
       if (!sujas.length) return;
@@ -8337,15 +8418,19 @@ function Acervo() {
           }
           await gravarNaNuvem(parte, v);
           ultimoDaNuvem.current[parte] = v.length;
+          confirmarEnvio(parte);
         }
+        setErroNuvem("");
         setNuvemEm(new Date());
       } catch (e) {
         sujas.forEach((x) => partesSujas.current.add(x));   // tenta de novo depois
-        avisar(`A nuvem não recebeu: ${String(e.message || e).slice(0, 70)}`);
+        const m = String(e.message || e).slice(0, 70);
+        setErroNuvem(`a nuvem não recebeu: ${m}`);
+        avisar(`A nuvem não recebeu: ${m}`);
       }
     }, 1200);
     return () => clearTimeout(t);
-  }, [itens, colecoes, listas, metaSeries, eventos, eras, metaPers, linhasTempo, gruposSerie, vincPanini, sessao, valorDaParte, avisar]);
+  }, [itens, colecoes, listas, metaSeries, eventos, eras, metaPers, linhasTempo, gruposSerie, vincPanini, sessao, valorDaParte, avisar, conflito, confirmarEnvio, tentaLer]);
 
   /* ---- gravação automática ---- */
   useEffect(() => {
@@ -11084,7 +11169,21 @@ function Acervo() {
         <span className="rod-marca">Acervo</span>
         <span className="rod-versao">v{VERSAO.numero}</span>
         <span className="rod-data">{VERSAO.data}{VERSAO.nota ? ` · ${VERSAO.nota}` : ""}</span>
-        {sessao && (
+        {pendInfo.partes.length > 0 && (sessao ? (erroNuvem || conflito) : true) && (
+          <button
+            type="button"
+            className="rod-arquivo ruim"
+            style={{ cursor: "pointer", font: "inherit" }}
+            title={`Alterado aqui e ainda não enviado: ${pendInfo.partes.map((k) => ROTULO_PARTE[k] || k).join(", ")}${erroNuvem ? ` · ${erroNuvem}` : ""}`}
+            onClick={() => (sessao ? (erroNuvem.startsWith("a nuvem não respondeu") ? (jaPuxou.current = false, setTentaLer((n) => n + 1)) : enviarTudo()) : setPainelNuvem(true))}
+          >
+            {!sessao ? "alterações só neste aparelho — entrar na nuvem"
+              : conflito ? "alterações não enviadas — escolha um lado"
+              : erroNuvem.startsWith("a nuvem não respondeu") ? "nuvem sem resposta — salvando só aqui (tocar para tentar)"
+              : "nuvem não recebeu — tocar para reenviar"}
+          </button>
+        )}
+        {sessao && !(pendInfo.partes.length > 0 && (erroNuvem || conflito)) && (
           <span className="rod-arquivo" title={`na nuvem como ${sessao.user.email}`}>
             {nuvemEm
               ? `nuvem ${nuvemEm.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`
@@ -11246,6 +11345,7 @@ function Acervo() {
         <EscolherLado
           nuvem={conflito.nuvem}
           local={conflito.local}
+          pendente={conflito.pendente}
           aoUsarNuvem={() => { aplicarDaNuvem(conflito.dados); setConflito(null); avisar("Trazido da nuvem."); }}
           aoUsarLocal={() => { const c = conflito; setConflito(null); enviarTudo().then(() => avisar("Nuvem atualizada com o que estava aqui.")); }}
           aoFechar={() => setConflito(null)}
@@ -11291,7 +11391,7 @@ function Acervo() {
           aoTrazerDados={async () => {
             /* manual: traz e compara, igual à abertura, mas quando você pede */
             const r = await puxarDaNuvem();
-            if (r === "iguais") avisar("Este aparelho já está igual à nuvem.");
+            if (r === "iguais") avisar("Trazido da nuvem (as contagens já batiam).");
             else if (r === "trazido") avisar("Trazido da nuvem.");
             else if (r === "nuvem-vazia" || r === "nuvem-vazia-com-local")
               avisar(`A nuvem respondeu vazia (${ultimaLeitura.current}).`);
