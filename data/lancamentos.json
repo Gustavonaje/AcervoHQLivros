@@ -1,17 +1,17 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-16T04:02:52+00:00",
+ "gerado_em": "2026-12-16T19:11:48+00:00",
  "fonte": [
   "https://panini.com.br/dc-comics",
   "https://panini.com.br/panini-comics"
  ],
  "execucao": {
-  "requisicoes": 118,
-  "novos": 1,
-  "lancados": 5,
+  "requisicoes": 13,
+  "novos": 0,
+  "lancados": 0,
   "fora_do_site": 0,
-  "fichas_relidas": 103,
-  "fichas_na_fila": 103,
+  "fichas_relidas": 0,
+  "fichas_na_fila": 0,
   "previsoes_mudadas": 0,
   "categorias": [
    {
@@ -24,9 +24,9 @@
    {
     "categoria": "Panini Comics",
     "ordem_usada": "most_recent",
-    "paginas_lidas": 4,
+    "paginas_lidas": 3,
     "total_na_categoria": 411,
-    "itens_lidos": 141
+    "itens_lidos": 104
    }
   ]
  },
