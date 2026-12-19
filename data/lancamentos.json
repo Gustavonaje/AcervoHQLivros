@@ -1,18 +1,18 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-18T15:28:15+00:00",
+ "gerado_em": "2026-12-19T14:46:18+00:00",
  "fonte": [
   "https://panini.com.br/dc-comics",
   "https://panini.com.br/panini-comics"
  ],
  "execucao": {
-  "requisicoes": 26,
+  "requisicoes": 14,
   "novos": 0,
-  "lancados": 2,
+  "lancados": 1,
   "fora_do_site": 0,
-  "fichas_relidas": 13,
-  "fichas_na_fila": 13,
-  "previsoes_mudadas": 4,
+  "fichas_relidas": 1,
+  "fichas_na_fila": 1,
+  "previsoes_mudadas": 0,
   "categorias": [
    {
     "categoria": "DC Comics",
@@ -54,7 +54,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "DC: REI OMEGA COMPENDIUM",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -97,7 +97,7 @@
    "encadernacao": "Capa dura",
    "colecao": "BATMAN: UM DIA RUIM BOXSET",
    "tipo_publicacao": "Pack, kit & box",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -140,7 +140,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "A SAGA DO SUPERMAN",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -183,7 +183,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "A SAGA DO BATMAN",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -222,7 +222,7 @@
    "colecao": "A SAGA DO BATMAN",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-batman-vol-10-66",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -266,7 +266,7 @@
    "colecao": "A SAGA DO FLASH VOL. 1",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-flash-21",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -310,7 +310,7 @@
    "colecao": "SUPER-EROES AS LENDAS DC",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-51-arqueiro-verde-a-queda",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -355,7 +355,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-50-batman-robin-a-busca-por-robin",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-52-mulher-maravilha-ossos",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -399,7 +399,7 @@
    "colecao": "BATMAN E SCOOBY DOO VOL. 1",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "os-misterios-de-batman-e-scooby-doo-10",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -449,7 +449,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "jovens-titas-em-acao-13",
    "proximo_volume": "jovens-titas-em-acao-15",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -504,7 +504,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-49-liga-da-justica-o-virus-amazo",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-51-arqueiro-verde-a-queda",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -554,7 +554,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-batman-vol-9-65",
    "proximo_volume": "a-saga-do-batman-vol-11-67",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -604,7 +604,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-48-batman-robin-duas-caras",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-50-batman-robin-a-busca-por-robin",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -654,7 +654,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-47-liga-da-justica-a-liga-da-injustica",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-49-liga-da-justica-o-virus-amazo",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -704,7 +704,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-46-batman-o-homem-que-nao-estava-la",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-48-batman-robin-duas-caras",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -757,7 +757,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "STAR WARS: DOUTORA APHRA - AGENTE DO CAOS",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -800,7 +800,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "REI SPAWN",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -843,7 +843,7 @@
    "encadernacao": "Capa dura",
    "colecao": "UM CIRCULO VICIOSO (COMPLETO)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -886,7 +886,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "INVENCIVEL APRESENTA",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -929,7 +929,7 @@
    "encadernacao": "Canoa",
    "colecao": "CONAN (2023) VOL. 01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -973,7 +973,7 @@
    "colecao": "INVENCIVEL - 1",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-20",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1016,7 +1016,7 @@
    "encadernacao": "Capa dura",
    "colecao": "STAR WARS: A ASCENCAO SKYWALKER",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1065,7 +1065,7 @@
    "colecao": "INVENCIVEL APRESENTA",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-apresenta-01-eve-atomica-e-rex-plosao",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1113,7 +1113,7 @@
    "encadernacao": "Capa dura",
    "colecao": "LITTLE NIGHTMARES: DESCIDA AO LUGAR NENHUM",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1161,7 +1161,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SUPER-EROES AS LENDAS DC",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1199,7 +1199,7 @@
    "encadernacao": "Capa dura",
    "colecao": "SUPERMAN/HOMEM-ARANHA - CAPA DURA",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1237,7 +1237,7 @@
    "encadernacao": "Canoa",
    "colecao": "MULHER-MARAVILHA/FLASH (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1275,7 +1275,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "LANTERNA VERDE (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1313,7 +1313,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "ABSOLUTE FLASH N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1351,7 +1351,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE LANTERNA VERDE N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1389,7 +1389,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE SUPERMAN",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1427,7 +1427,7 @@
    "encadernacao": "Canoa",
    "colecao": "LIGA DA JUSTIÇA: SEM LIMITES N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1465,7 +1465,7 @@
    "encadernacao": "Canoa",
    "colecao": "BATMAN (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1503,7 +1503,7 @@
    "encadernacao": "Canoa",
    "colecao": "BATMAN/SUPERMAN: OS MELHORES DO MUNDO (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1541,7 +1541,7 @@
    "encadernacao": "Canoa",
    "colecao": "SUPERMAN (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1579,7 +1579,7 @@
    "encadernacao": "Capa dura",
    "colecao": "DEADPOOL/BATMAN - CAPA DURA",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1622,7 +1622,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "STAR WARS: CAVALEIROS JEDI VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1660,7 +1660,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SPAWN PISTOLEIRO VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1698,7 +1698,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SAM E TWITCH - 1",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1736,7 +1736,7 @@
    "encadernacao": "Capa dura",
    "colecao": "INVENCIVEL - 1",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1774,7 +1774,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SPAWN: ORIGENS",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1812,7 +1812,7 @@
    "encadernacao": "Capa dura",
    "colecao": "COLEÇÃO CARL BARKS",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -1855,7 +1855,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -1893,7 +1893,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -1931,7 +1931,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -1969,7 +1969,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2007,7 +2007,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2045,7 +2045,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2083,7 +2083,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-18",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2121,7 +2121,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2159,45 +2159,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
-   "previsao_original": 202612,
-   "mudancas_previsao": [
-    {
-     "de": 202612,
-     "para": 202701,
-     "em": "2026-12-17"
-    }
-   ]
-  },
-  {
-   "slug": "superman-espectros-da-kryptonita",
-   "url": "https://panini.com.br/superman-espectros-da-kryptonita",
-   "titulo": "Superman: Espectros Da Kryptonita",
-   "categoria": "DC Comics",
-   "preco": "R$ 98,90",
-   "capa": "https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_1mmncebb591t39fqqvnidu0c12/-S170-FWEBP",
-   "serie": "Superman: Espectros Da Kryptonita",
-   "serie_norm": "superman espectros da kryptonita",
-   "numero": null,
-   "numero_total": null,
-   "variante": null,
-   "estado": "pre-venda",
-   "pre_venda_desde": "2026-10-16",
-   "lancou_em": null,
-   "referencia": "AEKRY001",
-   "autores": "Martin Morazzo, W. Maxwell Prince",
-   "ano": "2027",
-   "mes": "Janeiro",
-   "paginas": 184,
-   "encadernacao": "Capa dura",
-   "colecao": "SUPERMAN: ESPECTROS DA KRYPTONITA",
-   "tipo_publicacao": "Livros e Edições Especiais",
-   "envio_txt": "2ª quinzena de Jan/27",
-   "envio_mes": 1,
-   "envio_ano": 2027,
-   "envio_quinzena": 2,
-   "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2235,7 +2197,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2273,7 +2235,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2311,7 +2273,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2349,7 +2311,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2387,7 +2349,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2425,7 +2387,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2463,7 +2425,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2501,7 +2463,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2539,7 +2501,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2577,7 +2539,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2615,7 +2577,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2653,7 +2615,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2691,7 +2653,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2729,7 +2691,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2767,7 +2729,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-18",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2805,7 +2767,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-17",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -2843,7 +2805,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-batman-09",
@@ -2873,7 +2835,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-2025-16",
@@ -2903,7 +2865,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-superman-os-melhores-do-mundo-2025-15",
@@ -2933,7 +2895,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-mulher-maravilha-08",
@@ -2963,7 +2925,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "superman-2025-17",
@@ -2993,7 +2955,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "grandes-herois-dc-os-novos-52-vol-55-batman-fim-de-jogo",
@@ -3023,7 +2985,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "mulher-maravilha-flash-2025-17",
@@ -3053,7 +3015,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "liga-da-justica-sem-limites-2025-17",
@@ -3083,7 +3045,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "lanterna-verde-2025-17",
@@ -3113,7 +3075,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "invencivel-vol-23",
@@ -3143,7 +3105,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-espada-selvagem-de-conan-2024-08",
@@ -3173,7 +3135,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "previsao_original": 202612,
    "mudancas_previsao": [
     {
@@ -3211,7 +3173,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "monstro-do-pantano-amor-e-morte-dc-de-bolso",
@@ -3241,7 +3203,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "grandes-herois-dc-os-novos-52-vol-56-liga-da-justica-a-gurra-darkseid-parte-1",
@@ -3271,7 +3233,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "superman-por-geoff-johns-vol-05-superman-e-a-legiao-dos-super-herois",
@@ -3301,7 +3263,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-superman-vol-6-49",
@@ -3331,7 +3293,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-lanterna-verde-13",
@@ -3361,7 +3323,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "crise-nas-infinitas-terras-vol-09",
@@ -3391,7 +3353,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "new-fun-comics-01-fac-simile",
@@ -3421,7 +3383,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-batman-vol-1-57",
@@ -3451,7 +3413,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-batman-vol-14-70",
@@ -3481,7 +3443,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-ano-um-dc-de-bolso",
@@ -3513,7 +3475,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "gi-joe-01-universo-energon-11",
@@ -3543,7 +3505,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "invencivel-apresenta-05-cao-cientista",
@@ -3573,7 +3535,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "spawn-origens-vol-30",
@@ -3603,7 +3565,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-14",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "monstro-do-pantano-por-rick-veitch-vol-01",
@@ -3633,7 +3595,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-mulher-gato-1-capa-variante-exclusiva-loja-panini",
@@ -3663,7 +3625,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-mulher-gato-01",
@@ -3693,7 +3655,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "lanterna-verde-por-grant-morrison-vol-01",
@@ -3723,7 +3685,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "grandes-herois-dc-os-novos-52-vol-58-liga-da-justica-a-gurra-darkseid-parte-2",
@@ -3753,7 +3715,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-batman-vol-15-71",
@@ -3783,7 +3745,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "superman-2025-18",
@@ -3813,7 +3775,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-do-superman-vol-7-50",
@@ -3843,7 +3805,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-arqueiro-verde-02",
@@ -3873,7 +3835,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "grandes-herois-dc-os-novos-52-vol-57-batman-peso-pesado",
@@ -3903,7 +3865,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-da-mulher-maravilha-01-14",
@@ -3933,7 +3895,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "mulher-maravilha-flash-2025-18",
@@ -3963,7 +3925,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "os-misterios-de-batman-e-scooby-doo-13",
@@ -3993,7 +3955,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "liga-da-justica-sem-limites-2025-18",
@@ -4023,7 +3985,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-lanterna-verde-07",
@@ -4053,7 +4015,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "lanterna-verde-2025-18",
@@ -4083,7 +4045,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-superman-09",
@@ -4113,7 +4075,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "crise-nas-infinitas-terras-vol-10",
@@ -4143,7 +4105,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-2025-17",
@@ -4173,7 +4135,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-e-tartarugas-ninja-03",
@@ -4203,7 +4165,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-superman-os-melhores-do-mundo-2025-16",
@@ -4233,7 +4195,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "absolute-flash-07",
@@ -4263,7 +4225,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "invencivel-vol-24",
@@ -4293,7 +4255,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "conan-o-barbaro-vol-01",
@@ -4323,7 +4285,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "gi-joe-02-universo-energon-12",
@@ -4353,7 +4315,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "spawn-origens-vol-31",
@@ -4383,7 +4345,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "star-wars-marvel-avante-esperanca-2",
@@ -4413,7 +4375,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "star-wars-marvel-avante-esperanca-1",
@@ -4443,7 +4405,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-da-liga-da-justica-01-29",
@@ -4473,7 +4435,7 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "invencivel-apresenta-06-o-assombroso-homem-lobo-01",
@@ -4502,8 +4464,8 @@
    "envio_mes": 2,
    "envio_ano": 2027,
    "envio_quinzena": 2,
-   "ficha_lida_em": "2026-12-12",
-   "visto_em": "2026-12-18"
+   "ficha_lida_em": "2026-12-19",
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "a-saga-da-liga-da-justica-06-29",
@@ -4622,7 +4584,7 @@
    "colecao": "A SAGA DO LANTERNA VERDE. 01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-lanterna-verde-10",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4660,7 +4622,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE VILOES",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4700,7 +4662,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "superman-2025-12",
    "proximo_volume": "superman-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4739,7 +4701,7 @@
    "colecao": "SUPERMAN POR GEOFF JOHNS VOL. 01",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "superman-por-geoff-johns-vol-03-o-ultimo-filho",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -4771,7 +4733,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-superman-vol-19-43",
    "proximo_volume": "a-saga-do-superman-vol-2-45",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4810,7 +4772,7 @@
    "colecao": "CRISE NAS INFINITAS TERRAS VOL.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "crise-nas-infinitas-terras-vol-05-crise-nas-multiplas-terras-parte-05",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4840,7 +4802,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SUPERMAN SEM LIMITES VOL. 01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4879,7 +4841,7 @@
    "colecao": "BATMAN: PADROES SOMBRIOS VOL.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "batman-padroes-sombrios-vol-01",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -4909,7 +4871,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "DC: REI OMEGA COMPENDIUM",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4948,7 +4910,7 @@
    "colecao": "SPAWN",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "spawn-vol-12",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -4986,7 +4948,7 @@
    "encadernacao": "Capa dura",
    "colecao": "MULHER-MARAVILHA: ESPIRITO DA VERDADE",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Out/26",
    "envio_mes": 10,
    "envio_ano": 2026,
@@ -5021,7 +4983,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-10-24",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "liga-da-justica-sem-limites-2025-14",
@@ -5048,7 +5010,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "liga-da-justica-sem-limites-2025-13",
    "proximo_volume": "liga-da-justica-sem-limites-2025-15",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5088,7 +5050,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "batman-2025-12",
    "proximo_volume": "batman-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5127,7 +5089,7 @@
    "colecao": "ABSOLUTE FLASH N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-flash-04",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5166,7 +5128,7 @@
    "colecao": "INVENCIVEL APRESENTA",
    "tipo_publicacao": "Revistas Periódicas",
    "proximo_volume": "invencivel-apresenta-02-capas-ltda",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5210,7 +5172,7 @@
    "colecao": "DC KO",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "dc-ko-02",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5249,7 +5211,7 @@
    "colecao": "ABSOLUTE SUPERMAN",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-superman-06",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5289,7 +5251,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "batman-superman-os-melhores-do-mundo-2025-11",
    "proximo_volume": "batman-superman-os-melhores-do-mundo-2025-13",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5328,7 +5290,7 @@
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
    "proximo_volume": "vingadores-lja-02-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5372,7 +5334,7 @@
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
    "proximo_volume": "vingadores-lja-02-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5417,7 +5379,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-18",
    "proximo_volume": "invencivel-vol-20",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5460,7 +5422,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "BATMAN: GOTHAM 1893 - UMA LIGA PELA JUSTICA",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5490,7 +5452,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "BATMAN: RUMO À TERRA DE NINGUÉM VOL. 01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5530,7 +5492,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "mulher-maravilha-flash-2025-13",
    "proximo_volume": "mulher-maravilha-flash-2025-15",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5570,7 +5532,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "superman-2025-13",
    "proximo_volume": "superman-2025-15",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5610,7 +5572,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "lanterna-verde-2025-13",
    "proximo_volume": "lanterna-verde-2025-15",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5649,7 +5611,7 @@
    "colecao": "ABSOLUTE LANTERNA VERDE N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-lanterna-verde-04",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5687,7 +5649,7 @@
    "encadernacao": "Capa dura",
    "colecao": "ESPECTADORES",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5725,7 +5687,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE CACADOR DE MARTE N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5756,7 +5718,7 @@
    "colecao": "CONAN (2023) VOL. 01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "conan-o-barbaro-2024-13",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5794,7 +5756,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "STAR WARS: LEGADO DE VADER",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5834,7 +5796,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "scarlett-universo-energon-07",
    "proximo_volume": "rivais-cosmicos-03-universo-energon-09",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -5874,7 +5836,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-batman-vol-7-63",
    "proximo_volume": "a-saga-do-batman-vol-9-65",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6073,7 +6035,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "LANTERNA VERDE: O SURGIMENTO DE KYLE RAYNER COMPEN",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6116,7 +6078,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "NOVOS DEUSES (2026) VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6146,7 +6108,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "BATMAN & ROBIN: ANO UM",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6178,7 +6140,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-batman-01-capa-variante",
    "proximo_volume": "absolute-batman-03",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6208,7 +6170,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SENHOR INCRÍVEL: ANO UM",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6248,7 +6210,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "grandes-herois-dc-os-novos-52-vol-45-flash-licoes-de-historia",
    "proximo_volume": "grandes-herois-dc-os-novos-52-vol-47-liga-da-justica-a-liga-da-injustica",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6288,7 +6250,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-03-perfeitos-estranhos-ainve003r",
    "proximo_volume": "invencivel-vol-05-os-fatos-da-vida",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6320,7 +6282,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-02-oito-e-demais",
    "proximo_volume": "invencivel-vol-04-o-melhor-da-classe",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6351,7 +6313,7 @@
    "colecao": "INVENCIVEL - 1",
    "tipo_publicacao": "Revistas Periódicas",
    "proximo_volume": "invencivel-vol-02-oito-e-demais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6382,7 +6344,7 @@
    "colecao": "ABSOLUTE BATMAN",
    "tipo_publicacao": "Revistas Periódicas",
    "proximo_volume": "absolute-batman-02-abatm002r",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6414,7 +6376,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-04-o-melhor-da-classe",
    "proximo_volume": "invencivel-vol-06-um-mundo-diferente",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6445,7 +6407,7 @@
    "colecao": "STAR WARS: HIGH REPUBLIC ADVENTURES",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "star-wars-the-high-republic-a-cacada",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6484,7 +6446,7 @@
    "colecao": "ALIEN VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "alien-vol-3-icarus",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6523,7 +6485,7 @@
    "colecao": "BD DISNEY",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "um-trabalho-para-o-superpato",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6598,7 +6560,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-11-19",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-por-tom-king-vol-15",
@@ -6623,7 +6585,7 @@
    "encadernacao": "Capa dura",
    "colecao": "BATMAN POR TOM KING",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6654,7 +6616,7 @@
    "colecao": "UNIVERSO ENERGON",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "destro-universo-energon-08",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6685,7 +6647,7 @@
    "colecao": "TEEN TITANS GO!",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "jovens-titas-em-acao-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6715,7 +6677,7 @@
    "encadernacao": "Capa dura",
    "colecao": "MULHER-MARAVILHA - EDIÇÃO DE OURO",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6746,7 +6708,7 @@
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "vingadores-lja-02-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6777,7 +6739,7 @@
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "vingadores-lja-02-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6808,7 +6770,7 @@
    "colecao": "ADVENTURE COMICS 210 - FAC-SIMILE",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "detective-comics-27-fac-simile",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6839,7 +6801,7 @@
    "colecao": "LIGA DA JUSTIÇA: SEM LIMITES N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "liga-da-justica-sem-limites-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6870,7 +6832,7 @@
    "colecao": "BATMAN/SUPERMAN: OS MELHORES DO MUNDO (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "batman-superman-os-melhores-do-mundo-2025-12",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6901,7 +6863,7 @@
    "colecao": "SUPERMAN (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "superman-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6932,7 +6894,7 @@
    "colecao": "BATMAN (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "batman-2025-13",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6963,7 +6925,7 @@
    "colecao": "MULHER-MARAVILHA/FLASH (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "mulher-maravilha-flash-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -6994,7 +6956,7 @@
    "colecao": "LANTERNA VERDE (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "lanterna-verde-2025-14",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7025,7 +6987,7 @@
    "colecao": "ABSOLUTE BATMAN",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-batman-07-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7056,7 +7018,7 @@
    "colecao": "ABSOLUTE MULHER-MARAVILHA",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "absolute-mulher-maravilha-06",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7086,7 +7048,7 @@
    "encadernacao": "Capa dura com estojo",
    "colecao": "WATCHMEN (EDICAO ABSOLUTA)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7126,7 +7088,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "os-misterios-de-batman-e-scooby-doo-09",
    "proximo_volume": "os-misterios-de-batman-e-scooby-doo-11",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7171,7 +7133,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-batman-vol-8-64",
    "proximo_volume": "a-saga-do-batman-vol-10-66",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7216,7 +7178,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-flash-20",
    "proximo_volume": "a-saga-do-flash-22",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7259,7 +7221,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "STAR WARS (2026) VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7290,7 +7252,7 @@
    "colecao": "STAR WARS - HYPERSPACE: QUI-GON",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "star-wars-historias-do-hiperespaco-qui-gon",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7320,7 +7282,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "SPAWN MATA TODOS OS SPAWNS",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7351,7 +7313,7 @@
    "colecao": "A ESPADA SELVAGEM DE CONAN (2023) VOL. 01",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-espada-selvagem-de-conan-2024-06",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7382,7 +7344,7 @@
    "colecao": "SPAWN: ORIGENS",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "spawn-origens-vol-27",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7412,7 +7374,7 @@
    "encadernacao": "Não disponível",
    "colecao": "CASABALNCA (GRAPHIC DISNEY)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7442,7 +7404,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "ALIENS VS VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7474,7 +7436,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "invencivel-vol-19",
    "proximo_volume": "invencivel-vol-21",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7512,7 +7474,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "A SAGA DO LANTERNA VERDE. 01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7543,7 +7505,7 @@
    "colecao": "REINO DO AMANHA (DC POCKET)",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "batman-o-cavaleiro-das-trevas-dc-de-bolso",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7573,7 +7535,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "A NOVA HISTÓRIA DO UNIVERSO DC",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7611,7 +7573,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "UNIVERSO ENERGON",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Nov/26",
    "envio_mes": 11,
    "envio_ano": 2026,
@@ -7641,7 +7603,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "CRISE NAS INFINITAS TERRAS VOL.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7681,7 +7643,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "action-comics-252-fac-simile",
    "proximo_volume": "wonder-woman-01-fac-simile",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7711,7 +7673,7 @@
    "encadernacao": "Capa dura",
    "colecao": "MULHER-MARAVILHA POR MIKE DEODATO JR. (DC VINTAGE)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7749,7 +7711,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE ARQUEIRO VERDE N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7787,7 +7749,7 @@
    "encadernacao": "Capa dura",
    "colecao": "TIO PATINHAS: O PATO MAIS PODEROSO DO MUNDO",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7825,7 +7787,7 @@
    "encadernacao": "Canoa",
    "colecao": "ABSOLUTE BATMAN",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7857,7 +7819,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-superman-vol-1-44",
    "proximo_volume": "a-saga-do-superman-vol-3-46",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7907,7 +7869,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "lja-vingadores-01-capa-variante",
    "proximo_volume": "vingadores-lja-03-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -7952,7 +7914,7 @@
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "lja-vingadores-01-capa-variante",
    "proximo_volume": "vingadores-lja-03-capa-variante",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8000,7 +7962,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-04",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "vingadores-lja-04-capa-variante-1",
@@ -8025,7 +7987,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8063,7 +8025,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8101,7 +8063,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "LJA/VINGADORES",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8139,7 +8101,7 @@
    "encadernacao": "Capa dura",
    "colecao": "BATMAN: A GARGULA DE GOTHAM - EDIÇÃO COMPLETA",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8177,7 +8139,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "JOVENS TITAS: TOGETHER",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8212,7 +8174,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-07",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "herois-dc-do-brasil-para-o-mundo",
@@ -8242,7 +8204,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-07",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "batman-especial-06-19-batman-e-robin-vol-6",
@@ -8272,7 +8234,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-07",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "nocterra-vol-3",
@@ -8297,7 +8259,7 @@
    "encadernacao": "Capa dura",
    "colecao": "NOCTERRA VOL. 1",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8335,7 +8297,7 @@
    "encadernacao": "Capa dura",
    "colecao": "EPIC MICKEY THE COMICS COLLECTION",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8374,7 +8336,7 @@
    "colecao": "COLEÇÃO CARL BARKS",
    "tipo_publicacao": "Livros e Edições Especiais",
    "volume_anterior": "pato-donald-o-tesouro-do-pirata-colecao-carl-barks-vol-1",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8417,7 +8379,7 @@
    "encadernacao": "Capa dura",
    "colecao": "A CASA DOS MISTERIOS VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8448,7 +8410,7 @@
    "colecao": "BATMAN POR NEAL ADAMS VOL. 01 (EDICAO ABSOLUTA)",
    "tipo_publicacao": "Omnibus & Edições de luxo",
    "volume_anterior": "batman-por-neal-adams-edicao-absoluta-vol-2",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -8501,7 +8463,7 @@
    "encadernacao": "Canoa",
    "colecao": "BATMAN (2025) N.01",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8531,7 +8493,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "REINO DO AMANHA (DC POCKET)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8561,7 +8523,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "REINO DO AMANHA (DC POCKET)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8623,7 +8585,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "JSA (2026) VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8662,7 +8624,7 @@
    "colecao": "A SAGA DO SUPERMAN",
    "tipo_publicacao": "Revistas Periódicas",
    "volume_anterior": "a-saga-do-superman-vol-2-45",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8705,7 +8667,7 @@
    "encadernacao": "Capa dura",
    "colecao": "MICKEY PRINCIPE (GRAPHIC DISNEY)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8748,7 +8710,7 @@
    "encadernacao": "Capa dura",
    "colecao": "FOLHAS VERMELHAS (GRAPHIC DISNEY)",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8796,7 +8758,7 @@
    "envio_ano": 2026,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-15",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
   },
   {
    "slug": "as-aventuras-do-superman-livro-de-el-vol-01",
@@ -8821,7 +8783,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "AS AVENTURAS DO SUPERMAN: LIVRO DE EL",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8859,7 +8821,7 @@
    "encadernacao": "Capa Cartão",
    "colecao": "DC KO",
    "tipo_publicacao": "Revistas Periódicas",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Dez/26",
    "envio_mes": 12,
    "envio_ano": 2026,
@@ -8897,7 +8859,7 @@
    "encadernacao": "Capa dura",
    "colecao": "OS SACRIFICADORES VOL.01",
    "tipo_publicacao": "Livros e Edições Especiais",
-   "visto_em": "2026-12-18",
+   "visto_em": "2026-12-19",
    "envio_txt": "2ª quinzena de Jan/27",
    "envio_mes": 1,
    "envio_ano": 2027,
@@ -8940,7 +8902,45 @@
    "envio_ano": 2027,
    "envio_quinzena": 2,
    "ficha_lida_em": "2026-12-16",
-   "visto_em": "2026-12-18"
+   "visto_em": "2026-12-19"
+  },
+  {
+   "slug": "superman-espectros-da-kryptonita",
+   "url": "https://panini.com.br/superman-espectros-da-kryptonita",
+   "titulo": "Superman: Espectros Da Kryptonita",
+   "categoria": "DC Comics",
+   "preco": "R$ 98,90",
+   "capa": "https://d14d9vp3wdof84.cloudfront.net/image/589816272436/image_1mmncebb591t39fqqvnidu0c12/-S170-FWEBP",
+   "serie": "Superman: Espectros Da Kryptonita",
+   "serie_norm": "superman espectros da kryptonita",
+   "numero": null,
+   "numero_total": null,
+   "variante": null,
+   "estado": "a-venda",
+   "pre_venda_desde": "2026-10-16",
+   "lancou_em": "2026-12-19",
+   "referencia": "AEKRY001",
+   "autores": "Martin Morazzo, W. Maxwell Prince",
+   "ano": "2027",
+   "mes": "Janeiro",
+   "paginas": 184,
+   "encadernacao": "Capa dura",
+   "colecao": "SUPERMAN: ESPECTROS DA KRYPTONITA",
+   "tipo_publicacao": "Livros e Edições Especiais",
+   "envio_txt": "2ª quinzena de Jan/27",
+   "envio_mes": 1,
+   "envio_ano": 2027,
+   "envio_quinzena": 2,
+   "ficha_lida_em": "2026-12-17",
+   "visto_em": "2026-12-19",
+   "previsao_original": 202612,
+   "mudancas_previsao": [
+    {
+     "de": 202612,
+     "para": 202701,
+     "em": "2026-12-17"
+    }
+   ]
   }
  ]
 }
