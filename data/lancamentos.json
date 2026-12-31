@@ -1,14 +1,14 @@
 {
  "versao": 1,
- "gerado_em": "2026-12-31T13:18:52+00:00",
+ "gerado_em": "2026-12-31T13:23:10+00:00",
  "fonte": [
   "https://panini.com.br/dc-comics",
   "https://panini.com.br/panini-comics",
   "https://panini.com.br/marvel"
  ],
  "execucao": {
-  "requisicoes": 125,
-  "novos": 103,
+  "requisicoes": 22,
+  "novos": 0,
   "lancados": 0,
   "fora_do_site": 0,
   "fichas_relidas": 0,
