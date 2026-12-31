@@ -1801,7 +1801,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.36", data: "13/12/2026", nota: "pré-venda e previsão marcadas à mão nos desejos (Mythos, mangás…)" };
+const VERSAO = { numero: "3.37", data: "31/12/2026", nota: "Marvel na aba Lançamentos" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -11781,7 +11781,7 @@ function separarVolume(titulo) {
 }
 
 /* ─── Lançamentos da Panini ───
-   Um script no GitHub Actions lê a Panini (DC Comics e Panini Comics) uma
+   Um script no GitHub Actions lê a Panini (DC Comics, Panini Comics e Marvel) uma
    vez por dia e publica data/lancamentos.json junto do app. O arquivo não
    sabe nada do seu acervo: o cruzamento com as suas séries acontece aqui.
 
@@ -12321,7 +12321,7 @@ function PainelLancamentos({ info, estado, aoRecarregar, aoVincular, aoIgnorar, 
         <div>
           <h2>Lançamentos</h2>
           <div className="lc-fonte">
-            Panini · {linhas.join(" e ")} · última leitura em {new Date(d.gerado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
+            Panini · {linhas.join(", ").replace(/, ([^,]*)$/, " e $1")} · última leitura em {new Date(d.gerado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
             <button className="btn-mini-link lc-recarregar" onClick={aoRecarregar} disabled={estado.carregando}
                     title="Relê o arquivo de lançamentos que o GitHub gerou">
               <RefreshCw size={11} className={estado.carregando ? "lc-gira" : ""} />

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Acompanhamento de pré-vendas e lançamentos da Panini (DC Comics e Panini Comics).
+Acompanhamento de pré-vendas e lançamentos da Panini (DC Comics, Panini Comics e Marvel).
 
 Roda uma vez por dia (GitHub Actions) e mantém data/lancamentos.json:
   - lê as categorias ordenadas por "Mais recentes", só até onde há pré-vendas;
@@ -41,6 +41,7 @@ BASE = "https://panini.com.br"
 CATEGORIAS = {
     "DC Comics": f"{BASE}/dc-comics",
     "Panini Comics": f"{BASE}/panini-comics",
+    "Marvel": f"{BASE}/marvel",
 }
 POR_PAGINA = 36          # maior opção que o site oferece
 MAX_PAGINAS = 12         # teto de segurança por categoria (12 x 36 = 432 itens)
