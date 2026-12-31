@@ -1216,6 +1216,12 @@ const CSS = `
   font:600 13.5px var(--corpo);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;}
 .formato-orig button small{font-weight:400;font-size:11px;opacity:.8;}
 .formato-orig button.ativo{background:var(--tinta3);color:var(--papel);box-shadow:inset 0 0 0 1px var(--amarelo);}
+.sem-orig{font-family:var(--mono);font-size:10px;color:var(--papel3);margin-top:2px;}
+.capa-orig{display:flex;gap:16px;align-items:flex-start;}
+.capa-orig .det-capa{width:104px;flex-shrink:0;aspect-ratio:2/3;}
+.capa-orig-txt{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.capa-opcoes{max-height:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));}
+.capa-opcoes .gal-item{aspect-ratio:2/3;}
 .lin-volume{grid-template-columns:auto 1fr 1fr;}
 .mg-vols{display:flex;flex-direction:column;gap:10px;}
 .mg-vol{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--linha);border-radius:10px;background:var(--tinta2);}
@@ -1801,7 +1807,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.37", data: "31/12/2026", nota: "Marvel na aba Lançamentos" };
+const VERSAO = { numero: "3.38", data: "31/12/2026", nota: "Wiki da Turma da Mônica, capas originais e Nacionais" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -3046,7 +3052,7 @@ function candidatasCapa(item, src) {
    app copiar a imagem — tentar "salvar" sempre falha. Ficam de fora do
    "Salvar capas"; quando o item for completado com ISBN, a capa salvável
    vem pelos caminhos normais. */
-const ehCapaSoExibicao = (u) => /\/\/d14d9vp3wdof84\.cloudfront\.net\//i.test(String(u || ""));
+const ehCapaSoExibicao = (u) => /\/\/d14d9vp3wdof84\.cloudfront\.net\/|panini-placeholder|\/product\/placeholder\//i.test(String(u || ""));
 const candidatasSalvaveis = (item) => candidatasCapa(item, item.capaUrl).filter((u) => !ehCapaSoExibicao(u));
 
 // Capa de livro é sempre bem mais alta que larga. Imagem quadradinha ou
@@ -5926,6 +5932,13 @@ function montarMangas(itens) {
   }).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
 
+// sem a capa japonesa, o card mostra a do primeiro volume que você tem
+function capaDoMangaBr(mg, capaDe) {
+  const v = mg.vols.find((x) => x.itens.length);
+  const it = v && (v.itens.find((x) => x.lista === "estante") || v.itens[0]);
+  return it ? capaDe(it) : "";
+}
+
 function montarObrasUnicas(itens) {
   const out = [];
   for (const it of itens) {
@@ -5941,7 +5954,147 @@ function montarObrasUnicas(itens) {
   });
 }
 
-function CardMangaOriginal({ mg, capaSrc, indice, aoAbrir }) {
+/* Capa da publicação original de um mangá ou obra. Fica guardada à parte da
+   capa do exemplar, com o prefixo "serie:" — o mesmo que nuvem, backup e
+   restauração já sabem levar. O mangá usa a chave do próprio nome; a obra
+   tem prefixo a mais, para não dividir imagem com uma série homônima. */
+const chaveCapaObra = (nome) => chaveSerie("obra: " + String(nome || "").trim());
+const ehNacional = (ob) => /^bra[sz]il$/.test(semAcento(ob.pais || "").trim());
+
+const primeiroAno = (t) => Number((String(t || "").match(/(?:18|19|20)\d{2}/) || [])[0]) || 0;
+
+/* Procura em duas fontes abertas e devolve opções; quem escolhe é você. A
+   Open Library lista as edições com ano e editora, então as mais próximas
+   do ano original vêm primeiro. A Wikipédia costuma ter a primeira edição
+   na ficha, mas às vezes mostra retrato do autor ou pôster de filme. */
+async function buscarCapasOriginais({ nome, autor, data, manga }) {
+  const limpo = String(nome || "").replace(/\s*\([^)]*\)/g, "").trim();
+  const autor1 = String(autor || "").split(",")[0].trim();
+  const ano = primeiroAno(data);
+  const daBiblioteca = async () => {
+    const q = (a) => fetchComPrazo("https://openlibrary.org/search.json?limit=6&fields=key,title,first_publish_year&title="
+      + encodeURIComponent(limpo) + (a ? "&author=" + encodeURIComponent(a) : ""), 12000).then((r) => (r.ok ? r.json() : { docs: [] }));
+    let docs = (await q(autor1)).docs || [];
+    if (!docs.length && autor1) docs = (await q("")).docs || [];
+    const alvo = semAcento(limpo);
+    const nota = (t) => { const x = semAcento(t); return x === alvo ? 0 : manga && new RegExp("^.{0,60}\\b0*1$").test(x) ? 0 : x.startsWith(alvo) ? 1 : 2; };
+    docs = docs.map((x, i) => ({ x, p: nota(x.title) * 10 + i })).sort((a, b) => a.p - b.p).slice(0, 2).map((y) => y.x);
+    const out = [];
+    for (const w of docs) {
+      const r = await fetchComPrazo(`https://openlibrary.org${w.key}/editions.json?limit=300`, 12000);
+      if (!r.ok) continue;
+      for (const e of (await r.json()).entries || []) {
+        const c = (e.covers || []).find((n) => n > 0);
+        if (!c) continue;
+        const a = primeiroAno(e.publish_date);
+        out.push({ src: `https://covers.openlibrary.org/b/id/${c}-L.jpg`, mini: `https://covers.openlibrary.org/b/id/${c}-M.jpg`,
+          leg: [a || "sem ano", (e.publishers || [])[0]].filter(Boolean).join(" · "), dist: ano && a ? Math.abs(a - ano) : 90 });
+      }
+    }
+    return out.sort((a, b) => a.dist - b.dist).slice(0, 12);
+  };
+  const daWikipedia = async () => {
+    const r = await fetchComPrazo("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=6&prop=pageimages&piprop=thumbnail&pilicense=any&pithumbsize=500"
+      + "&format=json&formatversion=2&origin=*&gsrsearch=" + encodeURIComponent([limpo, autor1.split(" ").pop(), manga ? "manga" : ""].filter(Boolean).join(" ")), 12000);
+    if (!r.ok) return [];
+    return (((await r.json()).query || {}).pages || []).filter((pg) => pg.thumbnail && pg.thumbnail.height >= pg.thumbnail.width * 1.15)
+      .sort((a, b) => a.index - b.index)
+      .map((pg) => ({ src: pg.thumbnail.source, mini: pg.thumbnail.source, leg: pg.title }));
+  };
+  const [bib, wik] = await Promise.allSettled([daBiblioteca(), daWikipedia()]);
+  if (bib.status === "rejected" && wik.status === "rejected") throw new Error("nenhuma das duas fontes respondeu");
+  const w = wik.value || [], b = bib.value || [];
+  return [...w.filter((x) => semAcento(x.leg).startsWith(semAcento(limpo))).slice(0, 1).map((x) => ({ ...x, fonte: "Wikipédia" })),
+    ...b.map((x) => ({ ...x, fonte: "Open Library" })),
+    ...w.map((x) => ({ ...x, fonte: "Wikipédia" }))].filter((x, i, l) => l.findIndex((y) => y.src === x.src) === i);
+}
+
+function CapaOriginal({ chave, obra, manga, nacional, capaAtual, capaReserva, aoGuardar, aoAvisar }) {
+  const [opcoes, setOpcoes] = useState(null);
+  const [buscando, setBuscando] = useState(false);
+  const [baixando, setBaixando] = useState("");
+  const [erro, setErro] = useState("");
+  const arquivoRef = useRef(null);
+  const buscar = async () => {
+    setBuscando(true); setErro(""); setOpcoes(null);
+    try {
+      const l = await buscarCapasOriginais({ nome: obra.nome, autor: obra.autor, data: obra.data, manga });
+      if (l.length) setOpcoes(l); else setErro("Não achei capa para esse título. Dá para enviar uma imagem sua.");
+    } catch (e) { setErro("A busca não respondeu: " + (e.message || e)); }
+    setBuscando(false);
+  };
+  const escolher = async (o) => {
+    setBaixando(o.src); setErro("");
+    try { await aoGuardar(chave, await baixarCapaComoBase64(o.src, 400)); setOpcoes(null); }
+    catch (e) { setErro("Não consegui guardar essa imagem: " + (e.message || e) + ". Tente outra."); }
+    setBaixando("");
+  };
+  const enviar = async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try { await aoGuardar(chave, await comprimirImagem(f)); }
+    catch (err) { aoAvisar("Não deu para ler esse arquivo. Use uma imagem JPG ou PNG."); }
+    e.target.value = "";
+  };
+  return (
+    <div className="secao" style={{ marginTop: 14 }}>
+      <div className="capa-orig">
+        <div className="det-capa"><Capa item={{ titulo: obra.nome }} src={capaAtual || capaReserva} /></div>
+        <div className="capa-orig-txt">
+          <b>{capaAtual ? "Capa original" : nacional ? "Capa do seu exemplar" : "Capa da edição brasileira"}</b>
+          <span className="dica">
+            {capaAtual ? "Aparece só em Obras originais. A capa do seu exemplar na estante continua a mesma."
+              : nacional ? "Em obra nacional, a capa do exemplar costuma ser a original. Troque se o seu for uma reedição."
+              : manga ? "Ainda sem a capa do volume 1 japonês." : "Ainda sem a capa da primeira edição."}
+          </span>
+          <div className="compra-acoes">
+            <button className="btn btn-mini" onClick={buscar} disabled={buscando}><Search size={13} /> {buscando ? "Buscando…" : "Buscar capa original"}</button>
+            <button className="btn btn-mini" onClick={() => arquivoRef.current.click()}><Upload size={13} /> Enviar imagem</button>
+            {capaAtual && <button className="btn btn-mini btn-perigo" onClick={() => aoGuardar(chave, null)}><X size={13} /> Remover</button>}
+          </div>
+          <input ref={arquivoRef} type="file" accept="image/*" hidden onChange={enviar} />
+        </div>
+      </div>
+      {erro && <p className="dica" style={{ color: "var(--vermelho)" }}>{erro}</p>}
+      {opcoes && (
+        <>
+          <p className="secao-tit" style={{ marginTop: 12 }}>
+            {opcoes.length} opção(ões) · toque na capa certa
+            <button className="btn-mini-link" onClick={() => setOpcoes(null)}>fechar</button>
+          </p>
+          <div className="galeria-wiki capa-opcoes">
+            {opcoes.map((o) => (
+              <button key={o.src} className={`gal-item ${baixando === o.src ? "baixando" : ""}`} disabled={!!baixando}
+                      onClick={() => escolher(o)} title={`${o.leg} · ${o.fonte}`}>
+                <img src={o.mini} alt={o.leg} loading="lazy" /><em>{o.leg}</em>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function DetalheObra({ ob, capaOriginal, capaItem, aoGuardar, aoAvisar, aoFechar, aoAbrirItem }) {
+  return (
+    <Modal titulo="Obra única" aoFechar={aoFechar} rodape={
+      <>
+        <button className="btn btn-primario" onClick={() => aoAbrirItem(ob.item)}><BookOpen size={15} /> Abrir o meu exemplar</button>
+        <button className="btn" onClick={aoFechar}>Fechar</button>
+      </>}>
+      <h3 style={{ margin: "0 0 4px", fontSize: 19 }}>{ob.nome}</h3>
+      <p className="dica" style={{ margin: 0 }}>
+        {[[ob.autor, ob.arte].filter((x, i, l) => x && l.indexOf(x) === i).join(" e "), ob.editora, ob.pais, ob.data].filter(Boolean).join(" · ") || "Sem dados da publicação original"}
+      </p>
+      <CapaOriginal chave={chaveCapaObra(ob.nome)} obra={ob} nacional={ehNacional(ob)} capaAtual={capaOriginal} capaReserva={capaItem}
+                    aoGuardar={aoGuardar} aoAvisar={aoAvisar} />
+      <p className="dica">{ob.item.lista === "desejos" ? "Nos desejos" : "Na estante"}: {ob.item.titulo}</p>
+    </Modal>
+  );
+}
+
+function CardMangaOriginal({ mg, capaSrc, semOriginal, indice, aoAbrir }) {
   return (
     <button className="card card-serie" onClick={aoAbrir} style={{ animationDelay: `${Math.min(indice, 24) * 22}ms` }} title={mg.nome}>
       {capaSrc ? (
@@ -5965,12 +6118,13 @@ function CardMangaOriginal({ mg, capaSrc, indice, aoAbrir }) {
           {mg.faltam.length ? `Faltam: ${mg.faltam.length}` : "Sem buracos até aqui"}
           {mg.querendo.size > 0 && <span className="serie-desejo"> · {mg.querendo.size} nos desejos</span>}
         </div>
+        {semOriginal && <div className="sem-orig">capa da edição brasileira</div>}
       </div>
     </button>
   );
 }
 
-function CardObraUnica({ ob, capaSrc, indice, aoAbrir }) {
+function CardObraUnica({ ob, capaSrc, semOriginal, indice, aoAbrir }) {
   return (
     <button className="card card-serie" onClick={aoAbrir} style={{ animationDelay: `${Math.min(indice, 24) * 22}ms` }} title={ob.nome}>
       {capaSrc ? (
@@ -5985,18 +6139,21 @@ function CardObraUnica({ ob, capaSrc, indice, aoAbrir }) {
         <div className="serie-sub"><b className="selo-tipo">obra única</b>{ob.data || "sem data"}</div>
         <div className="serie-cob">{[ob.autor, ob.editora].filter(Boolean).join(" · ") || "—"}</div>
         <div className="serie-falta">{ob.item.titulo}</div>
+        {semOriginal && <div className="sem-orig">capa da edição brasileira</div>}
       </div>
     </button>
   );
 }
 
-function DetalheManga({ mg, capaDe, aoFechar, aoAbrirItem }) {
+function DetalheManga({ mg, capaDe, capaOriginal, aoGuardar, aoAvisar, aoFechar, aoAbrirItem }) {
   return (
     <Modal titulo="Mangá" aoFechar={aoFechar} rodape={<button className="btn" onClick={aoFechar}>Fechar</button>}>
       <h3 style={{ margin: "0 0 4px", fontSize: 19 }}>{mg.nome}</h3>
       <p className="dica" style={{ margin: 0 }}>
         {[mg.autor, mg.editora, mg.pais, mg.data].filter(Boolean).join(" · ") || "Sem dados da publicação original"}
       </p>
+      <CapaOriginal chave={mg.id} obra={mg} manga capaAtual={capaOriginal} capaReserva={capaDoMangaBr(mg, capaDe)}
+                    aoGuardar={aoGuardar} aoAvisar={aoAvisar} />
       <div className="painel" style={{ padding: "14px 0", borderBottom: "1px solid var(--linha)", margin: "12px 0 14px" }}>
         <div className="stat ok"><b>{mg.tenho.size}</b><small>volumes que você tem</small></div>
         <div className="stat desejo"><b>{mg.querendo.size}</b><small>nos desejos</small></div>
@@ -6080,7 +6237,7 @@ function FormPersonagem({ pers, retratoAtual, aoSalvar, aoFechar, aoAvisar }) {
   const buscarImagens = async () => {
     if (!pers.pagina) { setErroImgs("esta entrada não guardou o endereço na wiki"); return; }
     setBuscandoImgs(true); setErroImgs(""); setGaleria(null);
-    for (const w of WIKIS) {
+    for (const w of WIKIS_TODAS) {
       try {
         const imgs = await imagensDaPaginaWiki(w, pers.pagina);
         if (imgs.length) { setGaleria(imgs); setBuscandoImgs(false); return; }
@@ -7911,6 +8068,9 @@ function Acervo() {
   const [vistaSeries, setVistaSeries] = useState("lista");   // lista | mapa
   const [divOrig, setDivOrig] = useState("series");          // series | mangas | obras
   const [mangaAberto, setMangaAberto] = useState(null);
+  const [obraAberta, setObraAberta] = useState(null);
+  const [origemObra, setOrigemObra] = useState("todas");     // todas | estrangeiras | nacionais
+  const [soSemCapaOrig, setSoSemCapaOrig] = useState(false);
   const [anoAberto, setAnoAberto] = useState(null);
   const [linhaAberta, setLinhaAberta] = useState(null);
   const [linhaEditando, setLinhaEditando] = useState(null);
@@ -8979,6 +9139,8 @@ function Acervo() {
   const series = useMemo(() => montarSeries(itens, metaSeries), [itens, metaSeries]);
   const mangas = useMemo(() => montarMangas(itens), [itens]);
   const obrasUnicas = useMemo(() => montarObrasUnicas(itens), [itens]);
+  /* Nacional não conta como "sem capa original": a do exemplar já serve. */
+  const faltaCapaObra = (ob) => !ehNacional(ob) && !capas[chaveCapaObra(ob.nome)];
 
   const seriesVisiveis = useMemo(() => {
     const q = semAcento(busca.trim());
@@ -9157,7 +9319,7 @@ function Acervo() {
       try {
         let wiki, pagina, eds, paginaMudou = false;
         if (md.paginaWiki) {
-          wiki = WIKIS.find((w) => w.id === md.wikiId) || WIKIS[0];
+          wiki = WIKIS_TODAS.find((w) => w.id === md.wikiId) || WIKIS[0];
           /* Endereço guardado como categoria, mas o one-shot não tem
              categoria: a busca voltava vazia e a série ficava como estava.
              Agora tenta a página da edição e, se ela responder, passa a
@@ -9447,7 +9609,7 @@ function Acervo() {
     if (!forcar && fichaBoa(atual)) return;
     if (!p.pagina) { setPersErro("esta entrada não guardou o endereço na wiki"); return; }
     setPersCarregando(true);
-    for (const w of WIKIS) {
+    for (const w of WIKIS_TODAS) {
       try {
         const f = await fichaPersonagemDaWiki(w, p.pagina);
         if (f.resumo || f.nomeReal) {
@@ -9577,6 +9739,7 @@ function Acervo() {
     };
 
     let i = 0, guardadas = 0, perdidas = 0;
+    const semSorte = [];
     const trabalhador = async () => {
       while (i < alvos.length && !abortarCapas.current) {
         const it = alvos[i++];
@@ -9585,7 +9748,7 @@ function Acervo() {
           try { dados = await baixarCapaComoBase64(url); break; }
           catch (e) { /* tenta o próximo endereço */ }
         }
-        if (dados) { fila.push([it.id, dados]); guardadas++; } else { perdidas++; }
+        if (dados) { fila.push([it.id, dados]); guardadas++; } else { perdidas++; semSorte.push(it.titulo); }
         setSalvandoCapas((p) => p && { ...p, feitos: p.feitos + 1, ok: guardadas, falhas: perdidas });
         if (fila.length >= 15) await descarregar();
       }
@@ -9598,7 +9761,7 @@ function Acervo() {
     setSalvandoCapas(null);
     avisar(
       perdidas
-        ? `${guardadas} capa(s) guardada(s) no acervo. ${perdidas} não vieram — sem capa na fonte ou bloqueadas pelo servidor.`
+        ? `${guardadas} capa(s) guardada(s) no acervo. ${perdidas} não vieram (${semSorte.slice(0, 3).join(", ")}${semSorte.length > 3 ? "…" : ""}) — sem capa na fonte ou bloqueadas pelo servidor.`
         : `${guardadas} capa(s) guardada(s) no acervo. Elas não dependem mais de site nenhum.`
     );
   };
@@ -10604,6 +10767,27 @@ function Acervo() {
               ))}
             </div>
 
+            {!emSerial && (
+              <div className="orig-linha">
+                {divOrig === "obras" && (
+                  <div className="chips" role="group" aria-label="Origem das obras">
+                    {[["todas", "Todas", obrasUnicas.length], ["estrangeiras", "Estrangeiras", obrasUnicas.filter((o) => !ehNacional(o)).length],
+                      ["nacionais", "Nacionais", obrasUnicas.filter(ehNacional).length]].map(([v, rot, n]) => (
+                      <button key={v} className={`chip ${origemObra === v ? "ativo" : ""}`} aria-pressed={origemObra === v} onClick={() => setOrigemObra(v)}>
+                        {rot}<span className="cont-chip">{n}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {!(divOrig === "obras" && origemObra === "nacionais") && (
+                  <button className={`chip ${soSemCapaOrig ? "ativo" : ""}`} aria-pressed={soSemCapaOrig} onClick={() => setSoSemCapaOrig((v) => !v)}>
+                    <ImageIcon size={12} /> Sem capa original
+                    <span className="cont-chip">{divOrig === "mangas" ? mangas.filter((m) => !capas[m.id]).length : obrasUnicas.filter(faltaCapaObra).length}</span>
+                  </button>
+                )}
+              </div>
+            )}
+
             {emSerial && (
               <div className="orig-linha">
                 <div className="chips">
@@ -10876,27 +11060,28 @@ function Acervo() {
             const q = semAcento(busca.trim());
             const passa = (x) => !q || semAcento([x.nome, x.autor, x.editora].join(" ")).includes(q);
             if (divOrig === "mangas") {
-              const lista = mangas.filter(passa);
-              return lista.length ? lista.map((mg, i) => {
-                const primeiro = mg.vols.find((v) => v.itens.length);
-                const it = primeiro && (primeiro.itens.find((x) => x.lista === "estante") || primeiro.itens[0]);
-                return <CardMangaOriginal key={mg.id} mg={mg} capaSrc={it ? capaDe(it) : ""} indice={i} aoAbrir={() => setMangaAberto(mg.id)} />;
-              }) : (
+              const lista = mangas.filter((mg) => passa(mg) && (!soSemCapaOrig || !capas[mg.id]));
+              return lista.length ? lista.map((mg, i) => (
+                <CardMangaOriginal key={mg.id} mg={mg} capaSrc={capas[mg.id] || capaDoMangaBr(mg, capaDe)} semOriginal={!capas[mg.id]}
+                  indice={i} aoAbrir={() => setMangaAberto(mg.id)} />
+              )) : (
                 <div className="vazio">
                   <BookOpen size={34} color="var(--papel3)" />
-                  <h3>{mangas.length ? "Nenhum mangá com esse nome" : "Nenhum mangá ainda"}</h3>
+                  <h3>{mangas.length ? (q ? "Nenhum mangá com esse nome" : "Todos os mangás têm capa original") : "Nenhum mangá ainda"}</h3>
                   <p>Na ficha de um volume, em Publicação original, escolha o formato <b>Mangá</b> e informe os volumes japoneses que ele reúne.</p>
                 </div>
               );
             }
-            const lista = obrasUnicas.filter(passa);
+            const lista = obrasUnicas.filter((ob) => passa(ob)
+              && (origemObra === "todas" || ehNacional(ob) === (origemObra === "nacionais"))
+              && (!soSemCapaOrig || origemObra === "nacionais" || faltaCapaObra(ob)));
             return lista.length ? lista.map((ob, i) => (
-              <CardObraUnica key={ob.id} ob={ob} capaSrc={capaDe(ob.item)} indice={i}
-                aoAbrir={() => { setOrigemItem({ aba }); setNavLista(null); setAberto(ob.item); }} />
+              <CardObraUnica key={ob.id} ob={ob} capaSrc={capas[chaveCapaObra(ob.nome)] || capaDe(ob.item)} semOriginal={faltaCapaObra(ob)} indice={i}
+                aoAbrir={() => setObraAberta(ob.id)} />
             )) : (
               <div className="vazio">
                 <BookOpen size={34} color="var(--papel3)" />
-                <h3>{obrasUnicas.length ? "Nenhuma obra com esse nome" : "Nenhuma obra única ainda"}</h3>
+                <h3>{obrasUnicas.length ? (q ? "Nenhuma obra com esse nome" : "Nada neste filtro") : "Nenhuma obra única ainda"}</h3>
                 <p>Na ficha de um livro ou quadrinho fechado, em Publicação original, escolha <b>Obra única</b>.</p>
               </div>
             );
@@ -11351,10 +11536,28 @@ function Acervo() {
         />
       )}
 
+      {obraAberta && obrasUnicas.find((o) => o.id === obraAberta) && (() => {
+        const ob = obrasUnicas.find((o) => o.id === obraAberta);
+        return (
+          <DetalheObra
+            ob={ob}
+            capaOriginal={capas[chaveCapaObra(ob.nome)] || ""}
+            capaItem={capaDe(ob.item)}
+            aoGuardar={guardarCapa}
+            aoAvisar={avisar}
+            aoFechar={() => setObraAberta(null)}
+            aoAbrirItem={(i) => { setObraAberta(null); setOrigemItem({ aba }); setNavLista(null); setAberto(i); }}
+          />
+        );
+      })()}
+
       {mangaAberto && mangas.find((m) => m.id === mangaAberto) && (
         <DetalheManga
           mg={mangas.find((m) => m.id === mangaAberto)}
           capaDe={capaDe}
+          capaOriginal={capas[mangaAberto] || ""}
+          aoGuardar={guardarCapa}
+          aoAvisar={avisar}
           aoFechar={() => setMangaAberto(null)}
           aoAbrirItem={(i) => { setMangaAberto(null); setOrigemItem({ aba }); setNavLista(null); setAberto(i); }}
         />
@@ -12678,6 +12881,188 @@ const WIKIS = [
   { id: "darkhorse", rot: "Dark Horse", base: "https://darkhorse.fandom.com/api.php", editora: "Dark Horse Comics", pais: "Estados Unidos" },
 ];
 
+/* Wiki da Turma da Mônica. Não segue o padrão "X Vol 1 15" das americanas:
+   cada revista tem uma página só, com uma galeria que traz capa, número e
+   data de todas as edições. Por isso fica fora de WIKIS (que as buscas em
+   inglês percorrem) e tem leitura própria, marcada por "revistas". */
+const WIKI_MONICA = { id: "monica", rot: "Turma da Mônica", base: "https://turmadamonica.fandom.com/pt-br/api.php",
+  editora: "Panini", pais: "Brasil", revistas: true };
+const WIKIS_TODAS = [...WIKIS, WIKI_MONICA];
+
+const NUM_MES_PT = { janeiro: 1, fevereiro: 2, marco: 3, abril: 4, maio: 5, junho: 6,
+  julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
+const RE_TURMA = /\b(monica|cebolinha|cascao|magali|chico bento|pelezinho|milena|tina|bidu|penadinho|piteco|horacio|papa-capim|jeremias|gibizinho|gibizao|almanacao|zaz traz|msp|ouro da casa|mauricio de sousa)\b/;
+const PERSONAGENS_TURMA = ["Chico Bento", "Mônica", "Cebolinha", "Cascão", "Magali", "Pelezinho", "Milena", "Tina", "Bidu"];
+const ORDINAL_SERIE = { primeira: 1, segunda: 2, terceira: 3, quarta: 4, quinta: 5, sexta: 6 };
+
+// "19 de agosto de 1982" e "agosto de 1982" → "08/1982"; só o ano, "1982"
+function dataPt(t) {
+  const x = semAcento(String(t || ""));
+  const m = x.match(/([a-z]+)\s+(?:de\s+)?((?:19|20)\d{2})/);
+  if (m && NUM_MES_PT[m[1]]) return String(NUM_MES_PT[m[1]]).padStart(2, "0") + "/" + m[2];
+  const a = x.match(/\b((?:19|20)\d{2})\b/);
+  return a ? a[1] : "";
+}
+const semLinkWiki = (t) => String(t || "").replace(/<div[\s\S]*$/i, "").replace(/<br\s*\/?>/gi, ", ").replace(/<[^>]+>/g, "")
+  .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/'{2,}/g, "").replace(/(^|, )\((?:capa|roteiro)[^)]*\)/gi, "").trim();
+// campo da ficha: vai até a próxima barra ou o fim da linha, sem parar nas barras de dentro dos links
+const campoFicha = (txt, nomes) =>
+  ((String(txt).match(new RegExp("\\|\\s*(?:" + nomes + ")\\s*=[ \\t]*((?:\\[\\[[^\\]]*\\]\\]|[^|\\n])*)", "i")) || [])[1] || "").trim();
+function dataDaFichaPt(txt) {
+  const mes = campoFicha(txt, "m[êe]s"), ano = campoFicha(txt, "ano");
+  return dataPt(mes && ano ? `${mes} de ${ano}` : campoFicha(txt, "data"));
+}
+
+async function paginasMonica(titulos, sinal) {
+  const r = await fetch(WIKI_MONICA.base + "?action=query&redirects=1&prop=revisions&rvprop=content&rvslots=main&titles="
+    + encodeURIComponent(titulos.slice(0, 50).join("|")) + "&format=json&formatversion=2&origin=*",
+    { mode: "cors", credentials: "omit", signal: sinal });
+  if (!r.ok) throw new Error("a wiki da Turma da Mônica não respondeu (" + r.status + ")");
+  const d = await r.json();
+  const de = new Map();
+  for (const x of [...((d.query && d.query.normalized) || []), ...((d.query && d.query.redirects) || [])]) de.set(x.to, x.from);
+  return ((d.query && d.query.pages) || []).filter((pg) => !pg.missing && pg.revisions && pg.revisions[0])
+    .map((pg) => ({ titulo: pg.title, pedido: de.get(pg.title) || pg.title, txt: pg.revisions[0].slots.main.content || "" }));
+}
+
+/* Uma página vira um ou mais volumes. A Panini recomeçou a numeração várias
+   vezes na mesma página ("Segunda Série"), e misturá-las daria duas edições
+   nº 1: cada uma vira um volume, guardado como "Revista Magali (Panini)#2". */
+function volumesDaPaginaMonica({ titulo, txt }) {
+  const linhas = txt.split("\n");
+  const cabSerie = (h) => ORDINAL_SERIE[(semAcento(h).match(/^(\w+) serie\b/) || [])[1]] || 0;
+  const temSeries = linhas.some((l) => { const m = l.match(/^={2,4}\s*(.*?)\s*=+\s*$/); return m && cabSerie(m[1]); });
+  const colecao = /^(cole[çc][ãa]o msp 50|graphic msp)$/i.test(titulo);
+  const grupos = new Map();
+  let atual = temSeries ? -1 : 0, ordem = 0;
+  for (const l of linhas) {
+    const h = l.match(/^={2,4}\s*(.*?)\s*=+\s*$/);
+    if (h) { if (temSeries) atual = cabSerie(h[1]) || -1; continue; }
+    if (atual < 0) continue;
+    const g = l.match(/^\s*(?:(?:File|Arquivo|Ficheiro|Imagem?):)?([^|\[\]{}<>]+?\.(?:jpe?g|png|webp|gif))\s*\|(.*)$/i);
+    if (!g) continue;                       // "Em breve": ainda não saiu
+    const leg = /\{\{\s*Legenda/i.test(g[2]);
+    if (!leg && !colecao) continue;
+    const alvo = (g[2].match(/\[\[([^\]|]+)/) || [])[1] || "";
+    const num = (g[2].match(/N[º°o]\.?\s*(\d+)/) || [])[1];
+    if (!num && !colecao) continue;
+    const n = colecao ? ++ordem : Number(num);
+    const data = dataPt((g[2].match(/\|\s*(?:data|lan[çc]\.?)\s*=\s*([^}|]*)/i) || [])[1]);
+    if (!grupos.has(atual)) grupos.set(atual, new Map());
+    if (!grupos.get(atual).has(n)) grupos.get(atual).set(n, { n, data, arquivo: g[1].trim(), alvo: alvo.trim() });
+  }
+  const pub = (titulo.match(/\((?:Editora\s+)?(Abril|Globo|Panini)[^)]*\)$/i) || [])[1]
+    || (txt.match(/\[\[(?:Editora\s+)?(Abril|Globo|Panini)/i) || [])[1] || "Panini";
+  const temPub = /\((?:Editora\s+)?(?:Abril|Globo|Panini)[^)]*\)$/i.test(titulo);
+  const nome = titulo.replace(/^Revista\s+/i, "").replace(/^Coleção MSP 50$/i, "MSP 50").replace(/\s*\((?:Editora|Panini)[^)]*\)$/i, "").replace(/\s*\(revista\)$/i, "");
+  const wiki = { ...WIKI_MONICA, editora: /panini/i.test(pub) ? "Panini" : `Editora ${pub}` };
+  const out = [...grupos.entries()].map(([k, mapa]) => {
+    const eds = [...mapa.values()].sort((a, b) => a.n - b.n);
+    return { wiki, pagina: k ? `${titulo}#${k}` : titulo, nome, eds, txt: "",
+      rot: nome + (temPub ? ` (${pub})` : "") + (k ? ` ${k}ª Série` : "") };
+  });
+  // livro avulso (MSP por 90 Artistas, uma Graphic MSP): a própria página é a edição
+  if (!out.length && /\{\{\s*Infobox[ _]?(?:edi|gibi)/i.test(txt) && dataDaFichaPt(txt)) {
+    out.push({ wiki, pagina: titulo, nome, rot: nome, txt, avulsa: true,
+      eds: [{ n: 1, data: dataDaFichaPt(txt), arquivo: semLinkWiki(campoFicha(txt, "capa|imagem")).replace(/^(?:File|Arquivo):/i, ""), alvo: titulo }] });
+  }
+  return out;
+}
+
+const guardaMonica = new Map();   // o que já foi lido nesta visita, para não consultar de novo
+async function lerVolumeMonica(pagina, sinal) {
+  if (guardaMonica.has(pagina)) return guardaMonica.get(pagina);
+  const pgs = await paginasMonica([String(pagina).split("#")[0]], sinal);
+  const vols = pgs.flatMap(volumesDaPaginaMonica);
+  const v = vols.find((x) => x.pagina === pagina) || vols[0];
+  if (!v) throw new Error(`não achei edições em “${pagina}”`);
+  // coleção sem data na lista: a data está na página de cada livro
+  const sem = v.eds.filter((e) => !e.data && e.alvo);
+  if (sem.length) {
+    const fichas = await paginasMonica(sem.map((e) => e.alvo), sinal);
+    for (const e of sem) {
+      const f = fichas.find((x) => x.pedido === e.alvo || x.titulo === e.alvo);
+      if (f) e.data = dataDaFichaPt(f.txt);
+    }
+  }
+  guardaMonica.set(pagina, v);
+  return v;
+}
+
+async function volumesDaMonica(texto, sinal) {
+  const pub = (semAcento(texto).match(/\b(abril|globo|panini)\b/) || [])[1] || "";
+  const base = String(texto || "").replace(/\((?:Editora\s+)?(?:Abril|Globo|Panini)[^)]*\)/i, "").replace(/\s*-?\s*\d+ª\s+Série.*$/i, "")
+    .replace(/\s+N[º°o]\.?\s*\d+.*$/i, "").replace(/^Revista\s+/i, "").replace(/\s+/g, " ").trim();
+  if (!base) return [];
+  const cap = base.split(" ").map((w, i) => (i && /^(da|de|do|e|por)$/i.test(w) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1))).join(" ");
+  const cands = [];
+  if (/^msp\s*(\+\s*|novos\s*)?50$/i.test(base)) cands.push("Coleção MSP 50");
+  if (/^msp\s*90$/i.test(base)) cands.push("MSP por 90 Artistas");
+  for (const b of new Set([base, cap])) {
+    cands.push(`Revista ${b} (Editora Abril)`, `Revista ${b} (Editora Globo)`, `Revista ${b} (Panini)`, `Revista ${b}`,
+      `${b} (Editora Abril)`, `${b} (Editora Globo)`, `${b} (Panini)`, b);
+  }
+  const vistos = new Set();
+  let vols = (await paginasMonica([...new Set(cands)], sinal)).flatMap(volumesDaPaginaMonica)
+    .filter((v) => !vistos.has(v.pagina) && vistos.add(v.pagina));
+  // nada pelo nome exato: pergunta à busca da wiki
+  if (!vols.length) {
+    const r = await fetch(WIKI_MONICA.base + "?action=query&list=search&srnamespace=0&srlimit=8&srsearch=" + encodeURIComponent(base)
+      + "&format=json&formatversion=2&origin=*", { mode: "cors", credentials: "omit", signal: sinal });
+    const d = r.ok ? await r.json() : {};
+    const t = ((d.query && d.query.search) || []).map((x) => x.title);
+    if (t.length) vols = (await paginasMonica(t, sinal)).flatMap(volumesDaPaginaMonica);
+  }
+  return vols.map((v) => ({ wiki: v.wiki, pagina: v.pagina, rot: v.rot, reserva: "",
+      ano: Number(((v.eds.find((e) => e.data) || {}).data || "").slice(-4)) || null }))
+    .sort((a, b) => (pub ? Number(semAcento(b.wiki.editora).includes(pub)) - Number(semAcento(a.wiki.editora).includes(pub)) : 0)
+      || (a.ano || 9999) - (b.ano || 9999)).slice(0, 14);
+}
+
+async function edicoesDaMonica(pagina, sinal) {
+  const v = await lerVolumeMonica(pagina, sinal);
+  const datas = v.eds.filter((e) => e.data).map((e) => ({ n: e.n, data: e.data }));
+  return { numeros: v.eds.map((e) => e.n), datas, inicioSerie: datas.length ? datas[0].data : "",
+    fimSerie: datas.length ? datas[datas.length - 1].data : "", origem: "lista de edições da página da revista" };
+}
+async function fichaVolumeMonica(pagina) {
+  const v = await lerVolumeMonica(pagina);
+  const com = v.eds.map((e) => periodoDoTexto(e.data)).filter(Boolean);
+  if (!com.length) return null;
+  const ini = com[0].ini, fim = com[com.length - 1].fim, hoje = new Date();
+  const saindo = !v.avulsa && idxMes(hoje.getFullYear(), hoje.getMonth() + 1) - fim <= 4;
+  const ritmo = v.eds.length / (fim - ini + 1);
+  const ano = (e) => Number(String((e || {}).data || "").slice(-4)) || null;
+  return { publicando: saindo, anoInicio: ano(v.eds[0]), anoFim: saindo ? 0 : ano(v.eds[v.eds.length - 1]),
+    // quinzenal, semestral e coleção não têm rótulo próprio: melhor em branco que errado
+    tipo: v.avulsa ? "One-shot" : v.eds.length > 12 && ritmo > 0.8 && ritmo < 1.2 ? "Série mensal" : "" };
+}
+async function creditosMonica(pagina) {
+  const v = await lerVolumeMonica(pagina);
+  const qtd = v.eds.length, um = (nome) => ({ nome, n: qtd });
+  const alvo = semAcento(v.nome);
+  let pers = /^turma da monica/.test(alvo) ? ["Mônica", "Cebolinha", "Cascão", "Magali"]
+    : PERSONAGENS_TURMA.filter((x) => alvo.includes(semAcento(x)));
+  const varios = /msp/.test(alvo);
+  const lista = (campo) => semLinkWiki(campoFicha(v.txt, campo)).split(/,\s*/).map((x) => x.trim()).filter((x) => x && !/^v[áa]rios/i.test(x)).slice(0, 2);
+  const rot = v.avulsa ? lista("roteiro|reda[çc][ãa]o") : [], des = v.avulsa ? lista("desenho|arte") : [];
+  const padrao = [um(varios ? "Vários autores" : "Mauricio de Sousa")];
+  return { fixo: !rot.length, lidas: qtd, minimo: 1, roteiristas: rot.length ? rot.map(um) : padrao,
+    desenhistas: des.length ? des.map(um) : padrao,
+    personagens: varios ? [] : pers.map((x) => ({ nome: x, pagina: x, n: qtd, destaques: 1 })) };
+}
+async function capaDaMonica(pagina, numero) {
+  const v = await lerVolumeMonica(pagina);
+  const e = v.eds.find((x) => x.n === numero) || v.eds[0];
+  if (!e || !e.arquivo) throw new Error("a página não tinha imagem de capa");
+  const r = await fetch(WIKI_MONICA.base + "?action=query&prop=imageinfo&iiprop=url&iiurlwidth=520&titles="
+    + encodeURIComponent("File:" + e.arquivo) + "&format=json&formatversion=2&origin=*", { mode: "cors", credentials: "omit" });
+  const d = r.ok ? await r.json() : {};
+  const ii = ((((d.query && d.query.pages) || [])[0] || {}).imageinfo || [])[0];
+  if (!ii) throw new Error("a wiki não tem o arquivo da capa nº " + e.n);
+  return { src: ii.thumburl || ii.url, pagina: `${v.rot} nº ${e.n}` };
+}
+
 const MESES_EN = {
   january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
   july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
@@ -12696,6 +13081,7 @@ const anoDoNome = (n) => {
 
 async function anosDosVolumes(cands, sinal) {
   const fora = new Map();
+  if (cands.some((v) => v.wiki.revistas)) return fora;   // já vêm com o ano
   const porWiki = new Map();
   for (const v of cands) {
     if (!porWiki.has(v.wiki.id)) porWiki.set(v.wiki.id, { wiki: v.wiki, itens: [] });
@@ -12758,10 +13144,10 @@ const categoriaDaEdicao = (titulo) => {
    era pesquisado como texto, com barras e dois-pontos, e não achava nada.
    Agora o link vira o título da página, na base certa. */
 function paginaDoLink(texto) {
-  const m = String(texto || "").match(/https?:\/\/([a-z0-9-]+\.fandom\.com)\/wiki\/([^?#\s]+)/i);
+  const m = String(texto || "").match(/https?:\/\/([a-z0-9-]+\.fandom\.com)\/(?:[a-z-]+\/)?wiki\/([^?#\s]+)/i);
   if (!m) return null;
   // vale para qualquer base da lista (DC, Marvel, Image, Dark Horse)
-  const wiki = WIKIS.find((w) => new URL(w.base).hostname === m[1].toLowerCase());
+  const wiki = WIKIS_TODAS.find((w) => new URL(w.base).hostname === m[1].toLowerCase());
   let titulo = m[2];
   try { titulo = decodeURIComponent(titulo); } catch (e) {}
   titulo = titulo.replace(/_/g, " ").trim();
@@ -12793,6 +13179,13 @@ async function edicoesComReserva(wiki, pagina, alvos, reservas, sinal) {
 
 async function volumesDaWiki(nome, { editora, sinal } = {}) {
   const link = paginaDoLink(nome);
+  if (link && link.wiki.revistas) return volumesDaMonica(link.titulo, sinal);
+  /* Nome da Turma da Mônica, sem editora americana declarada: pergunta
+     primeiro à wiki brasileira. Se ela não conhecer, segue como antes. */
+  if (!link && RE_TURMA.test(semAcento(nome)) && !wikisPorEditora(editora).length) {
+    try { const vs = await volumesDaMonica(nome, sinal); if (vs.length) return vs; }
+    catch (e) { if (sinal && sinal.aborted) throw e; }
+  }
   if (link) {
     const cat = categoriaDaEdicao(link.titulo);
     const pagina = /^Category:/i.test(link.titulo)
@@ -13001,6 +13394,7 @@ async function numerosDoHtmlDaCategoria(wiki, pagina) {
 }
 
 async function edicoesDaWiki(wiki, pagina, alvos, sinal) {
+  if (wiki.revistas) return edicoesDaMonica(pagina, sinal);
   const base = String(pagina).replace(/^Category:/, "");
 
   /* Alguns especiais não têm volume nem número no título: a página é só
@@ -13260,6 +13654,7 @@ const TIPO_DO_MODELO = {
 };
 
 async function fichaDoVolume(wiki, categoria) {
+  if (wiki.revistas) return fichaVolumeMonica(categoria).catch(() => null);
   const pagina = String(categoria).replace(/^Category:/, "");
   try {
     const url = wiki.base + "?action=query&prop=revisions&rvprop=content&rvslots=main&titles="
@@ -13291,6 +13686,7 @@ async function fichaDoVolume(wiki, categoria) {
 }
 
 async function tipoDaSerieWiki(wiki, categoria, qtdEdicoes) {
+  if (wiki.revistas) return null;           // a ficha do volume já responde
   const pagina = String(categoria).replace(/^Category:/, "");
   try {
     const url = wiki.base + "?action=query&prop=categories&cllimit=max&titles="
@@ -13316,6 +13712,7 @@ async function tipoDaSerieWiki(wiki, categoria, qtdEdicoes) {
 /* Capa da primeira edição do volume. A categoria "Category:X Vol 2" tem a
    edição em "X Vol 2 1" — daí sai a página de onde vem a imagem. */
 async function capaDaWiki(wiki, categoria, primeiroNumero) {
+  if (wiki.revistas) return capaDaMonica(categoria, primeiroNumero);
   const base = String(categoria).replace(/^Category:/, "");
   // mesma regra da ficha: página solta já é a edição
   const pagina = /^Category:/i.test(categoria) ? `${base} ${primeiroNumero}` : base;
@@ -13489,6 +13886,7 @@ async function fasesDaSerie(wiki, categoria, numeros, aoProgresso) {
 }
 
 async function fichasDaWiki(wiki, categoria, numeros) {
+  if (wiki.revistas) return creditosMonica(categoria);
   const base = String(categoria).replace(/^Category:/, "");
   /* Página solta (sem "Vol N" no título) é a própria edição — montar
      "Batman: War On Crime 1" daria uma página que não existe. */
@@ -14807,7 +15205,14 @@ function ModalDatasWiki({ nomeSerie, editora, edicoesTexto, jaTemCapa, podeRenom
   const usarManual = () => {
     let t = manual.trim();
     try { t = decodeURIComponent(t); } catch (e) { /* já estava legível */ }
-    const wiki = WIKIS.find((w) => t.includes(new URL(w.base).hostname)) || WIKIS[0];
+    const wiki = WIKIS_TODAS.find((w) => t.includes(new URL(w.base).hostname)) || WIKIS[0];
+    if (wiki.revistas) {
+      setEtapa("buscando");
+      volumesDaWiki(manual.trim(), { sinal: cancelar.current.signal })
+        .then((v) => { setVolumes(v); if (v.length === 1) abrir(v[0]); else setEtapa(v.length ? "escolher" : "vazio"); })
+        .catch((e) => { setErro(String(e.message || e)); setEtapa("erro"); });
+      return;
+    }
     t = t.replace(/^https?:\/\/[^/]+\/wiki\//, "").split("#")[0].split("?")[0].replace(/_/g, " ").trim();
     if (!t) return;
     /* Três formas de endereço, e confundi-las quebra a busca:
@@ -14960,7 +15365,7 @@ function ModalDatasWiki({ nomeSerie, editora, edicoesTexto, jaTemCapa, podeRenom
     >
       <p className="secao-tit" style={{ marginTop: 0 }}>{nomeSerie || "(sem nome de série)"}</p>
 
-      {etapa === "buscando" && <p className="dica">Procurando o volume no DC Database e no Marvel Database…</p>}
+      {etapa === "buscando" && <p className="dica">Procurando o volume nas wikis…</p>}
 
       {(etapa === "vazio" || etapa === "escolher") && (
         <div className={etapa === "vazio" ? "" : "colar-wiki"}>
@@ -15063,7 +15468,7 @@ function ModalDatasWiki({ nomeSerie, editora, edicoesTexto, jaTemCapa, podeRenom
           </div>
 
           <p className="dica" style={{ marginBottom: 8 }}>
-            Fonte: {escolhido.wiki.rot} Database · {escolhido.rot} · datas de capa.
+            Fonte: {escolhido.wiki.revistas ? "Turma da Mônica Wiki" : `${escolhido.wiki.rot} Database`} · {escolhido.rot} · datas de capa.
             {" "}Editora e país serão preenchidos como <b style={{ color: "var(--papel)" }}>{escolhido.wiki.editora}</b> e{" "}
             <b style={{ color: "var(--papel)" }}>{escolhido.wiki.pais}</b>.
             {origemNums && <><br />Numeração: {origemNums}</>}
@@ -15091,8 +15496,9 @@ function ModalDatasWiki({ nomeSerie, editora, edicoesTexto, jaTemCapa, podeRenom
                 Preencher créditos e personagens
               </label>
               <p className="dica" style={{ margin: "4px 0 10px" }}>
-                Lido de {ficha.lidas} edição(ões). Entram quem aparece em ao menos {ficha.minimo} delas —
-                convidado de uma edição só fica de fora. Protagonistas vêm primeiro.
+                {ficha.fixo ? "A wiki não traz os créditos de cada edição: entram o autor e os personagens do título. " : ""}
+                {!ficha.fixo && <>Lido de {ficha.lidas} edição(ões). Entram quem aparece em ao menos {ficha.minimo} delas —
+                convidado de uma edição só fica de fora. Protagonistas vêm primeiro.</>}
               </p>
 
               <div className="ficha" style={{ margin: "0 0 10px" }}>
