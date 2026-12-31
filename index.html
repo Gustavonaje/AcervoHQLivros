@@ -1807,7 +1807,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.38", data: "31/12/2026", nota: "Wiki da Turma da Mônica, capas originais e Nacionais" };
+const VERSAO = { numero: "3.39", data: "31/12/2026", nota: "Ajustes na busca da Turma da Mônica" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -12933,21 +12933,26 @@ function volumesDaPaginaMonica({ titulo, txt }) {
   const cabSerie = (h) => ORDINAL_SERIE[(semAcento(h).match(/^(\w+) serie\b/) || [])[1]] || 0;
   const temSeries = linhas.some((l) => { const m = l.match(/^={2,4}\s*(.*?)\s*=+\s*$/); return m && cabSerie(m[1]); });
   const colecao = /^(cole[çc][ãa]o msp 50|graphic msp)$/i.test(titulo);
+  const comLegenda = /\{\{\s*Legenda/i.test(txt);
+  const hoje = new Date(), limite = idxMes(hoje.getFullYear(), hoje.getMonth() + 1);
   const grupos = new Map();
   let atual = temSeries ? -1 : 0, ordem = 0;
   for (const l of linhas) {
     const h = l.match(/^={2,4}\s*(.*?)\s*=+\s*$/);
-    if (h) { if (temSeries) atual = cabSerie(h[1]) || -1; continue; }
+    if (h) { if (temSeries) atual = cabSerie(h[1]) || -1; else if (colecao) atual = /cancelad|especia|colet[âa]nea/i.test(h[1]) ? -1 : atual; continue; }
     if (atual < 0) continue;
-    const g = l.match(/^\s*(?:(?:File|Arquivo|Ficheiro|Imagem?):)?([^|\[\]{}<>]+?\.(?:jpe?g|png|webp|gif))\s*\|(.*)$/i);
+    const g = l.match(/^\s*(?:(?:File|Arquivo|Ficheiro|Imagem?):)?([^|\[\]<>]+?\.(?:jpe?g|png|webp|gif))\s*\|(.*)$/i);
     if (!g) continue;                       // "Em breve": ainda não saiu
     const leg = /\{\{\s*Legenda/i.test(g[2]);
-    if (!leg && !colecao) continue;
+    if (!leg && (!colecao || comLegenda)) continue;   // capa alternativa, logotipo
     const alvo = (g[2].match(/\[\[([^\]|]+)/) || [])[1] || "";
     const num = (g[2].match(/N[º°o]\.?\s*(\d+)/) || [])[1];
     if (!num && !colecao) continue;
-    const n = colecao ? ++ordem : Number(num);
     const data = dataPt((g[2].match(/\|\s*(?:data|lan[çc]\.?)\s*=\s*([^}|]*)/i) || [])[1]);
+    // a wiki já lista o que foi só anunciado: sem data na coleção, ou com data à frente
+    const per = data ? periodoDoTexto(data) : null;
+    if ((per && per.ini > limite) || (colecao && comLegenda && !data)) continue;
+    const n = colecao ? ++ordem : Number(num);
     if (!grupos.has(atual)) grupos.set(atual, new Map());
     if (!grupos.get(atual).has(n)) grupos.get(atual).set(n, { n, data, arquivo: g[1].trim(), alvo: alvo.trim() });
   }
@@ -13035,7 +13040,7 @@ async function fichaVolumeMonica(pagina) {
   const ano = (e) => Number(String((e || {}).data || "").slice(-4)) || null;
   return { publicando: saindo, anoInicio: ano(v.eds[0]), anoFim: saindo ? 0 : ano(v.eds[v.eds.length - 1]),
     // quinzenal, semestral e coleção não têm rótulo próprio: melhor em branco que errado
-    tipo: v.avulsa ? "One-shot" : v.eds.length > 12 && ritmo > 0.8 && ritmo < 1.2 ? "Série mensal" : "" };
+    tipo: v.avulsa ? "One-shot" : !/msp/i.test(v.nome) && v.eds.length > 12 && ritmo > 0.8 && ritmo < 1.2 ? "Série mensal" : "" };
 }
 async function creditosMonica(pagina) {
   const v = await lerVolumeMonica(pagina);
