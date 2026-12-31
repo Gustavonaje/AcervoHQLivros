@@ -1316,6 +1316,8 @@ const CSS = `
 .lc-vol{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--linha);border-radius:10px;background:var(--tinta2);}
 .lc-vol-capa{width:56px;height:84px;border-radius:5px;overflow:hidden;background:var(--tinta3);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--papel3);}
 .lc-vol-capa img{width:100%;height:100%;object-fit:cover;}
+.lc-ligar{max-width:100%;font-size:12px;}
+.lc-ligar-bt{align-self:flex-start;margin:0;padding:2px 0;}
 .lc-vol-info{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .lc-vol-tit{font-weight:700;font-size:14px;line-height:1.25;}
 .lc-vol-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;}
@@ -1807,7 +1809,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.39", data: "31/12/2026", nota: "Ajustes na busca da Turma da Mônica" };
+const VERSAO = { numero: "3.40", data: "31/12/2026", nota: "Lançamentos ligados aos desejos edição por edição" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -8823,6 +8825,17 @@ function Acervo() {
       { id: `x:${g.id}`, chave: null, nome: g.titulo, em: hoje() }]);
     avisar(`“${g.titulo}” ignorado.`);
   };
+  /* Ligação de uma edição só, que vale mais que qualquer regra de nome.
+     item null = "nenhum": essa edição não se liga sozinha a nada. */
+  const ligarLanc = (g, alvo) => {
+    setVincPanini((p) => {
+      const resto = p.filter((v) => v.id !== `e:${g.id}` && !(alvo !== "nenhum" && alvo !== "auto" && String(v.id).startsWith("e:") && v.item === alvo));
+      return alvo === "auto" ? resto
+        : [...resto, { id: `e:${g.id}`, item: alvo === "nenhum" ? null : alvo, chave: null, nome: g.titulo, em: hoje() }];
+    });
+    const d = itens.find((i) => i.id === alvo);
+    avisar(d ? `“${g.titulo}” ligado ao desejo “${d.titulo}”.` : alvo === "auto" ? "Ligação automática de volta." : `“${g.titulo}” não será ligado a nenhum desejo.`);
+  };
   const desfazerIgnorarLanc = (g) => setVincPanini((p) => p.filter((v) => v.id !== `x:${g.id}`));
 
   // item novo com o que a ficha da Panini já traz
@@ -8830,7 +8843,7 @@ function Acervo() {
     const p = g.principal;
     // o volume segue a numeração do título; a contagem geral só serve para comparar
     const n = g.rel && g.rel.n != null && !g.rel.porAlt ? g.rel.n : (g.numeros.length ? g.numeros[0] : null);
-    const cols = g.situacao === "minha" && g.alvo && g.alvo.cols.size
+    const cols = g.situacao === "minha" && !g.novaFase && g.alvo && g.alvo.cols.size
       ? [[...g.alvo.cols.entries()].sort((a, b) => b[1] - a[1])[0][0]] : [];
     return {
       ...itemVazio(lista),
@@ -11040,6 +11053,8 @@ function Acervo() {
           info={infoLanc}
           estado={lanc}
           aoRecarregar={() => carregarLanc(true)}
+          desejos={itens.filter((i) => i.lista === "desejos")}
+          aoLigar={ligarLanc}
           aoVincular={vincularLanc}
           aoIgnorar={ignorarLanc}
           aoDesfazerIgnorar={desfazerIgnorarLanc}
@@ -12173,6 +12188,12 @@ const chaveObra = (serie) => normSerie(serie).replace(RX_EDICAO_OBRA, " ").repla
 /* Junta variantes de capa num card só, cruza com o acervo e com os
    vínculos confirmados. Também devolve, por item dos desejos, o lançamento
    que corresponde a ele — é o que vira a etiqueta no card. */
+/* A Panini troca nome e endereço da ficha, mas a imagem da capa tem um
+   código próprio, que fica guardado no desejo criado a partir dela. */
+const codigoCapaPanini = (u) => (String(u || "").match(/\/(image_[a-z0-9]{12,})\//i) || [])[1] || "";
+// "Os Fabulosos X-Men" e "Fabulosos X-Men": o artigo da frente não distingue série
+const semArtigo = (chave) => String(chave || "").replace(/^(os?|as?|the)\s+/, "");
+
 function montarLancamentos(dados, itens, colecoes, vinculos) {
   const vazio = { grupos: [], porDesejo: new Map(), indice: new Map() };
   if (!dados || !Array.isArray(dados.itens)) return vazio;
@@ -12193,13 +12214,27 @@ function montarLancamentos(dados, itens, colecoes, vinculos) {
     posses.get(k).push({ it, num: Number.isFinite(vol) ? vol : null, alt: t.alt });
   }
 
+  /* Um código da Panini às vezes cobre livros diferentes com o mesmo número:
+     "New Fun Comics 01" e "Wonder Woman 01" são AFSDC007 e AFSDC006. A menor
+     referência fica com o grupo; livro de outro nome e outra referência
+     ganha o seu. Mesma referência com nome novo é só a ficha renomeada. */
+  const donoDoGrupo = new Map();
+  for (const l of dados.itens) {
+    const t = analisarTituloPanini(l.titulo), r = refPanini(l.referencia);
+    if (!r || r.sufixo || t.variante || t.numero == null) continue;
+    const id = `${r.codigo}#${t.numero}`, d = donoDoGrupo.get(id);
+    if (!d || r.numero < d.numero) donoDoGrupo.set(id, { numero: r.numero, serie: semArtigo(normSerie(t.serie)) });
+  }
+
   const porChave = new Map();
   for (const l of dados.itens) {
     const t = analisarTituloPanini(l.titulo);
     const r = refPanini(l.referencia);
     const ehVariante = !!t.variante || (r && /^V/.test(r.sufixo));
     const chaveP = normSerie(t.serie);
-    const id = (r ? r.codigo : `t:${chaveP}`) + (t.numero != null ? `#${t.numero}` : `@${l.slug}`);
+    let id = (r ? r.codigo : `t:${chaveP}`) + (t.numero != null ? `#${t.numero}` : `@${l.slug}`);
+    const dono = donoDoGrupo.get(id);
+    if (dono && r && r.numero !== dono.numero && semArtigo(chaveP) !== dono.serie) id += `~${r.numero}`;
     if (!porChave.has(id)) porChave.set(id, { id, lista: [], variantes: [] });
     const g = porChave.get(id);
     if (ehVariante) { g.variantes.push(l); if (!g.t) g.t = t; }
@@ -12210,7 +12245,9 @@ function montarLancamentos(dados, itens, colecoes, vinculos) {
 
   const grupos = [];
   for (const g of porChave.values()) {
-    const p = g.lista[0] || g.variantes[0];
+    // a mesma edição pode ter duas fichas, uma já retirada: vale a que está no ar
+    const p = g.lista.find((x) => x.estado !== "fora-do-site") || g.lista[0] || g.variantes[0];
+    if (g.lista.length > 1) g.t = analisarTituloPanini(p.titulo);
     const codigo = g.r ? g.r.codigo : `t:${g.chaveP}`;
     const numeros = [...new Set([g.t.numero, g.t.alt, g.r && g.t.numero != null ? g.r.numero : null].filter((x) => x != null))];
     const alt = g.t.alt != null ? g.t.alt
@@ -12247,6 +12284,11 @@ function montarLancamentos(dados, itens, colecoes, vinculos) {
     } else if (!rel && cands.length) {
       rel = { tipo: "talvez", txt: `você tem “${cands[0].it.titulo}” — mesma obra?` };
     }
+    /* "A Saga da Mulher-Maravilha 01 (14)": o nº 1 que você tem é de outra
+       fase. Se os seus volumes não trazem a contagem geral, o número sozinho
+       não prova que é o mesmo livro. */
+    const novaFase = !exato && alt != null && alvo && !alvo.tenhoAlt.size && !!rel && rel.tipo === "tenho";
+    if (novaFase) rel = { tipo: "fase", txt: `outra fase da série: nº ${g.t.numero} na capa, ${alt} na contagem geral`, n: g.t.numero };
     const todos = [...g.lista, ...g.variantes];
     const estado = todos.some((x) => x.estado === "pre-venda") ? "pre-venda"
       : todos.some((x) => x.estado === "a-venda") ? "a-venda" : "fora-do-site";
@@ -12256,24 +12298,56 @@ function montarLancamentos(dados, itens, colecoes, vinculos) {
       estado, data: estado === "a-venda" ? p.lancou_em : estado === "fora-do-site" ? p.saiu_em : p.pre_venda_desde,
       categoria: p.categoria, preco: p.preco, previsao: previsaoLanc(p), capa: p.capa ? String(p.capa).replace(/-S\d+-/, "-S265-") : "",
       url: p.url, vinculo: v || null, situacao: ignorado ? "ignorada" : situacao, alvo,
-      rel,
+      rel, alt, novaFase, capas: new Set(todos.map((x) => codigoCapaPanini(x.capa)).filter(Boolean)),
+      fixo: vinc.get(`e:${g.id}`) || null, desejo: null,
     });
   }
 
-  // etiqueta nos desejos: mesmo título-série e mesmo número
+  /* Etiqueta nos desejos, edição por edição. Na ordem: o que você ligou à
+     mão; a mesma capa da Panini; mesmo título-série e mesmo número; e, por
+     fim, o nome lido com a regra da Panini, que entende subtítulo depois do
+     número ("Invencível Apresenta 02 - Capas Ltda."). */
   const porDesejo = new Map();
-  for (const it of itens) {
-    if (it.lista !== "desejos") continue;
-    const sv = separarVolume(it.titulo);
-    const vol = it.volume != null && it.volume !== "" ? Number(it.volume) : sv.vol;
-    const chave = normSerie(sv.base);
-    const achado = grupos.find((gr) => {
-      const mesmaSerie = gr.chaveP === chave || (gr.alvo && gr.alvo.chave === chave && gr.situacao === "minha");
-      if (!mesmaSerie) return false;
-      // sem número no seu item: vale o título único ou o volume 1
-      return vol == null ? (!gr.numeros.length || gr.numeros.includes(1)) : gr.numeros.includes(vol);
-    });
-    if (achado && achado.estado !== "fora-do-site") porDesejo.set(it.id, achado);
+  const naMao = new Map();
+  const desejos = itens.filter((it) => it.lista === "desejos");
+  for (const g of grupos) if (g.fixo && g.fixo.item && desejos.some((it) => it.id === g.fixo.item)) naMao.set(g.fixo.item, g);
+  const reservados = new Set([...naMao.values()].map((g) => g.id));
+  // ligado à mão a outro desejo, ou marcado como "nenhum": fora do automático
+  const livres = grupos.filter((g) => !reservados.has(g.id) && !(g.fixo && !g.fixo.item));
+  const usoCapa = new Map();
+  for (const g of grupos) for (const c of g.capas) usoCapa.set(c, (usoCapa.get(c) || 0) + 1);
+  for (const it of desejos) {
+    let achado = naMao.get(it.id);
+    if (!achado) {
+      const sv = separarVolume(it.titulo);
+      const vol = it.volume != null && it.volume !== "" ? Number(it.volume) : sv.vol;
+      const chave = normSerie(sv.base);
+      const tp = analisarTituloPanini(it.titulo);
+      const outraFase = (gr) => tp.alt != null && gr.alt != null && tp.alt !== gr.alt;
+      const capa = codigoCapaPanini(it.capaUrl);
+      if (capa && usoCapa.get(capa) === 1) achado = livres.find((gr) => gr.capas.has(capa) && !outraFase(gr));
+      if (!achado) achado = livres.find((gr) => {
+        const mesmaSerie = gr.chaveP === chave || (gr.alvo && gr.alvo.chave === chave && gr.situacao === "minha");
+        if (!mesmaSerie || outraFase(gr)) return false;
+        // sem número no seu item: vale o título único ou o volume 1
+        return vol == null ? (!gr.numeros.length || gr.numeros.includes(1)) : gr.numeros.includes(vol);
+      });
+      if (!achado) {
+        const k = semArtigo(normSerie(tp.serie)), n = vol != null ? vol : tp.numero;
+        achado = k && n != null ? livres.find((gr) => semArtigo(gr.chaveP) === k && gr.numeros.includes(n) && !outraFase(gr)) : null;
+      }
+    }
+    if (!achado) continue;
+    const ligado = naMao.get(it.id) === achado;
+    if (achado.estado !== "fora-do-site") porDesejo.set(it.id, achado);
+    if (achado.desejo) continue;
+    achado.desejo = it;
+    if (achado.situacao === "outra" || (ligado && achado.situacao === "sugerida")) achado.situacao = "minha";
+    if (!achado.rel || !["tenho", "caminho"].includes(achado.rel.tipo) || ligado) {
+      const outroNome = normSerie(it.titulo) !== normSerie(achado.titulo);
+      achado.rel = it.aCaminho ? { tipo: "caminho", txt: "você já comprou · a caminho", n: achado.numeros[0] }
+        : { tipo: "desejo", txt: `está nos seus desejos${outroNome ? `: ${it.titulo}` : ""}`, n: achado.numeros[0] };
+    }
   }
   return { grupos, porDesejo, indice };
 }
@@ -12332,8 +12406,16 @@ function resumoDaSerie(bl) {
   return a.itens.some((i) => i.lista === "estante") ? "você já tem este título" : "está nos seus desejos";
 }
 
-function LinhaLancamento({ g, desejado, aoIgnorar, aoDesejar, aoComprei }) {
+/* Lista de desejos para ligar a uma edição, os de nome parecido primeiro. */
+function desejosParecidos(g, desejos) {
+  const pal = new Set(normSerie(g.titulo).split(" ").filter((w) => w.length > 2 || /^\d+$/.test(w)));
+  return desejos.map((d) => ({ d, p: normSerie(d.titulo).split(" ").filter((w) => pal.has(w)).length }))
+    .sort((a, b) => b.p - a.p || a.d.titulo.localeCompare(b.d.titulo, "pt-BR", { numeric: true })).map((x) => x.d);
+}
+
+function LinhaLancamento({ g, desejado, desejos, aoLigar, aoIgnorar, aoDesejar, aoComprei }) {
   const [semCapa, setSemCapa] = useState(false);
+  const [ligando, setLigando] = useState(false);
   const tem = g.rel && g.rel.tipo === "tenho";
   const caminho = g.rel && g.rel.tipo === "caminho";
   return (
@@ -12355,6 +12437,20 @@ function LinhaLancamento({ g, desejado, aoIgnorar, aoDesejar, aoComprei }) {
           {g.preco && <span className="lc-vol-preco">{g.preco}</span>}
         </div>
         {g.rel && <div className={`lc-rel ${g.rel.tipo}`}>{g.rel.txt}</div>}
+        {g.estado !== "fora-do-site" && desejos.length > 0 && (!tem || g.desejo) && (ligando ? (
+          <select className="lc-ligar" autoFocus defaultValue="" aria-label={`Ligar ${g.titulo} a um desejo`}
+                  onBlur={() => setLigando(false)}
+                  onChange={(e) => { setLigando(false); if (e.target.value) aoLigar(g, e.target.value); }}>
+            <option value="">Qual dos seus desejos é esta edição?</option>
+            {g.fixo && <option value="auto">↺ voltar ao automático</option>}
+            {(g.desejo || !g.fixo) && <option value="nenhum">✕ nenhum: não ligar</option>}
+            {desejosParecidos(g, desejos).map((d) => <option key={d.id} value={d.id}>{d.titulo}</option>)}
+          </select>
+        ) : (
+          <button type="button" className="btn-mini-link lc-ligar-bt" onClick={() => setLigando(true)}>
+            {g.desejo ? "trocar o desejo ligado" : g.fixo ? "não ligado, por sua escolha · mudar" : "ligar a um desejo"}
+          </button>
+        ))}
         {g.variantes.length > 0 && <div className="lc-var">+ {g.variantes.length} capa{g.variantes.length > 1 ? "s" : ""} variante{g.variantes.length > 1 ? "s" : ""}</div>}
       </div>
       <div className="lc-vol-acoes">
@@ -12416,7 +12512,7 @@ function CardSerieLancamento({ bl, aoAbrir }) {
   );
 }
 
-function JanelaSerieLancamento({ bl, opcoesSerie, desejados, aoFechar, aoVincular, aoIgnorar, aoDesejar, aoComprei }) {
+function JanelaSerieLancamento({ bl, opcoesSerie, desejados, desejos, aoLigar, aoFechar, aoVincular, aoIgnorar, aoDesejar, aoComprei }) {
   const [escolha, setEscolha] = useState("");
   return (
     <Modal
@@ -12457,7 +12553,7 @@ function JanelaSerieLancamento({ bl, opcoesSerie, desejados, aoFechar, aoVincula
       </p>
       <div className="lc-vols">
         {bl.vols.map((g) => (
-          <LinhaLancamento key={g.id} g={g} desejado={desejados.has(g.id)}
+          <LinhaLancamento key={g.id} g={g} desejado={desejados.has(g.id)} desejos={desejos} aoLigar={aoLigar}
             aoIgnorar={aoIgnorar} aoDesejar={aoDesejar} aoComprei={aoComprei} />
         ))}
       </div>
@@ -12465,7 +12561,7 @@ function JanelaSerieLancamento({ bl, opcoesSerie, desejados, aoFechar, aoVincula
   );
 }
 
-function PainelLancamentos({ info, estado, aoRecarregar, aoVincular, aoIgnorar, aoDesfazerIgnorar, aoDesejar, aoComprei }) {
+function PainelLancamentos({ info, estado, desejos, aoLigar, aoRecarregar, aoVincular, aoIgnorar, aoDesfazerIgnorar, aoDesejar, aoComprei }) {
   const [fEstado, setFEstado] = useState("");
   const [fLinha, setFLinha] = useState("");
   const [busca, setBusca] = useState("");
@@ -12619,6 +12715,8 @@ function PainelLancamentos({ info, estado, aoRecarregar, aoVincular, aoIgnorar, 
           bl={aberto}
           opcoesSerie={opcoesSerie}
           desejados={desejados}
+          desejos={desejos}
+          aoLigar={aoLigar}
           aoFechar={() => setAbertoId(null)}
           aoVincular={(bl, chave, nome) => {
             // um vínculo por código Panini; série confirmada pode juntar mais de um
