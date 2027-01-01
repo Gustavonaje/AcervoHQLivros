@@ -1739,7 +1739,35 @@ button.rl-bar:hover .nome{color:var(--papel);}
 .rl-apagar-mes .its small{font-size:11.5px;color:#8A82A3;}
 .rl-apagar-mes .tot{font-family:var(--mono);font-size:13px;font-weight:700;}
 .barra-selecao .lote-parc{order:0;}
+.rl-lcols{display:flex;gap:8px;}
+.rl-lcols button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:8px;cursor:pointer;}
+.rl-lcols button:disabled{cursor:default;}
+.rl-lcols button:not(:disabled):hover{background:#221D38;}
+.rl-lcols button.on{background:#2A2444;}
+.rl-lcols .col{width:100%;height:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border-bottom:1px solid #3A3358;}
+.rl-lcols i{display:block;width:100%;max-width:56px;min-height:0;border-radius:4px 4px 0 0;background:var(--ciano);opacity:.6;flex:0 1 auto;}
+.rl-lcols button:hover i,.rl-lcols button.on i{opacity:1;}
+.rl-lcols em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--papel);flex:none;}
+.rl-lcols .m{font-family:var(--mono);font-size:11px;color:#A79FC0;}
+.rl-lcols .a{font-family:var(--mono);font-size:10px;color:#8A82A3;margin-top:-3px;}
+.rl-lcols button.on .m{color:var(--papel);font-weight:700;}
+.rl-llista{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid #2C2546;}
+.rl-llista .its{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px 14px;max-height:460px;overflow-y:auto;}
+.rl-llista .its button{display:flex;gap:12px;align-items:center;min-width:0;padding:6px;border-radius:8px;text-align:left;}
+.rl-llista .its button:hover{background:#221D38;}
+.rl-llista .mini{position:relative;flex:none;width:44px;height:64px;border-radius:4px;overflow:hidden;background:#221D38;}
+.rl-llista .mini .capa-vazia{padding:4px;}
+.rl-llista .mini .capa-vazia b{font-size:7.5px;line-height:1.1;}
+.rl-llista .mini .capa-vazia small{display:none;}
+.rl-llista .mini img{width:100%;height:100%;object-fit:cover;}
+.rl-llista .tx{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.rl-llista .tx b{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.rl-llista .tx span{font-size:12px;color:#A79FC0;}
+.rl-link{color:var(--ciano);text-decoration:underline;text-underline-offset:2px;font-size:inherit;padding:0;}
 @media (max-width:760px){
+  .rl-lcols{gap:2px;}
+  .rl-lcols .col{height:120px;}
+  .rl-llista .its{max-height:none;}
   .parc-rot{min-width:0;width:100%;}
   .parc-linha .segm{width:100%;}
   .parc-linha .segm button{flex:1;}
@@ -1809,7 +1837,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.40", data: "31/12/2026", nota: "Lançamentos ligados aos desejos edição por edição" };
+const VERSAO = { numero: "3.41", data: "01/01/2027", nota: "Relatórios: o que você leu, mês a mês, com a lista de cada mês" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -11067,6 +11095,7 @@ function Acervo() {
           series={series}
           itens={itens}
           colecoes={colecoes}
+          capaDe={capaDe}
           aoAbrirItem={(i) => { setOrigemItem({ aba }); setNavLista(null); setAberto(i); }}
         />
       ) : emSeries && !emSerial ? (
@@ -17065,7 +17094,7 @@ const PLURAL_TIPO = { Quadrinho: "Quadrinhos", "Mangá": "Mangás", "Graphic nov
    feita, explorar por dimensão, de quando são as histórias e o que está perto
    de completar. Clicar numa barra de "Explorar" ou num mês do mapa vira filtro
    da tela inteira, e cada filtro ativo aparece como etiqueta removível. */
-function Relatorios({ itens, colecoes, series, aoAbrirItem, aoIrParaSeries }) {
+function Relatorios({ itens, colecoes, series, capaDe, aoAbrirItem, aoIrParaSeries }) {
   const vazio = { de: "", ate: "", leDe: "", leAte: "", lista: "estante", tipo: "", editora: "", autor: "", genero: "", colecao: "", leitura: "", ano: "", texto: "", serie: "", pais: "" };
   const [f, setF] = useState(vazio);
   const [mais, setMais] = useState(false);
@@ -17073,6 +17102,8 @@ function Relatorios({ itens, colecoes, series, aoAbrirItem, aoIrParaSeries }) {
   const [medida, setMedida] = useState("itens");
   const [verTodos, setVerTodos] = useState(false);
   const [quase, setQuase] = useState("colecoes");
+  const [lidoAno, setLidoAno] = useState("12"); // "12": últimos 12 meses | "2026": aquele ano
+  const [lidoMes, setLidoMes] = useState("");   // mês aberto na lista ("2026-07"), ou "sem": lidos sem data
   const [gastoModo, setGastoModo] = useState("saiu"); // saiu: parcela no mês dela | compra: valor cheio no mês da compra
 
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
@@ -17264,25 +17295,42 @@ function Relatorios({ itens, colecoes, series, aoAbrirItem, aoIrParaSeries }) {
     aplicar({ de: `${k}-01`, ate: `${k}-${String(new Date(a, m, 0).getDate()).padStart(2, "0")}` });
   };
 
-  // ── leituras concluídas por mês (até 12 meses, do primeiro registro até hoje)
+  /* ── o que você leu, mês a mês: os itens de cada mês ficam guardados, para
+     a lista abrir ao clicar na coluna. Nos "últimos 12 meses" a faixa começa
+     no primeiro registro, para não mostrar meses vazios antes dele. */
   const leituras = useMemo(() => {
-    const m = new Map();
+    const porMes = new Map();
+    const semData = [];
     for (const i of filtrados) {
-      if (i.leitura !== "lido" || !i.dataLeitura) continue;
+      if (i.leitura !== "lido") continue;
       const k = mesDe(i.dataLeitura);
-      if (/^\d{4}-\d{2}$/.test(k)) m.set(k, (m.get(k) || 0) + 1);
+      if (!/^\d{4}-\d{2}$/.test(k)) { semData.push(i); continue; }
+      if (!porMes.has(k)) porMes.set(k, []);
+      porMes.get(k).push(i);
     }
-    const total = [...m.values()].reduce((s, n) => s + n, 0);
-    if (!m.size) return { meses: [], total, pico: 0 };
-    const primeiro = [...m.keys()].sort()[0];
-    const meses = [];
-    for (let d = 11; d >= 0; d--) {
-      const dt = new Date(ANO, MES - 1 - d, 1);
-      const k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
-      if (k >= primeiro) meses.push({ k, n: m.get(k) || 0 });
-    }
-    return { meses, total, pico: Math.max(1, ...meses.map((x) => x.n)) };
-  }, [filtrados, ANO, MES]);
+    for (const l of porMes.values()) l.sort((x, y) => y.dataLeitura.localeCompare(x.dataLeitura) || x.titulo.localeCompare(y.titulo, "pt-BR"));
+    semData.sort((x, y) => x.titulo.localeCompare(y.titulo, "pt-BR"));
+    const chaves = [...porMes.keys()].sort();
+    const recorde = chaves.reduce((m, k) => (!m || porMes.get(k).length > porMes.get(m).length ? k : m), "");
+    return {
+      porMes, semData, recorde, primeiro: chaves[0] || "",
+      total: chaves.reduce((n, k) => n + porMes.get(k).length, 0),
+      anos: [...new Set(chaves.map((k) => k.slice(0, 4)))].reverse(),
+    };
+  }, [filtrados]);
+  // o ano escolhido pode sumir ao mudar o filtro da tela; aí volta aos 12 meses
+  const lidoFaixa = leituras.anos.includes(lidoAno) ? lidoAno : "12";
+  const colunasLidas = [];
+  for (let n = 0; n < 12; n++) {
+    const dt = lidoFaixa === "12" ? new Date(ANO, MES - 12 + n, 1) : new Date(Number(lidoFaixa), n, 1);
+    const k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
+    if (lidoFaixa === "12" && k < leituras.primeiro) continue;
+    colunasLidas.push({ k, n: (leituras.porMes.get(k) || []).length, fut: k > chaveHoje });
+  }
+  const picoLidas = Math.max(1, ...colunasLidas.map((c) => c.n));
+  const totalLidas = colunasLidas.reduce((n, c) => n + c.n, 0);
+  const listaLida = lidoMes === "sem" ? leituras.semData
+    : lidoMes && colunasLidas.some((c) => c.k === lidoMes) ? leituras.porMes.get(lidoMes) || [] : [];
 
   // ── explorar: agrupa o recorte pela dimensão escolhida
   const grupos = useMemo(() => {
@@ -17658,6 +17706,72 @@ function Relatorios({ itens, colecoes, series, aoAbrirItem, aoIrParaSeries }) {
         )}
       </div>
 
+      {/* o que você leu */}
+      <div className="rl-card rl-lidos">
+        <div className="rl-cab" style={{ alignItems: "center" }}>
+          <h3>O que você leu</h3>
+          {leituras.total > 0 && (
+            <div className="rl-controles" role="group" aria-label="Período das leituras">
+              <button className={`pilula ${lidoFaixa === "12" ? "ativo" : ""}`} onClick={() => { setLidoAno("12"); setLidoMes(""); }}>Últimos 12 meses</button>
+              {leituras.anos.map((a) => (
+                <button key={a} className={`pilula ${lidoFaixa === a ? "ativo" : ""}`} onClick={() => { setLidoAno(a); setLidoMes(""); }}>{a}</button>
+              ))}
+            </div>
+          )}
+        </div>
+        {leituras.total > 0 ? (
+          <>
+            <p className="rl-sub">
+              {fmtN(totalLidas)} {totalLidas === 1 ? "item lido" : "itens lidos"} {lidoFaixa === "12" ? "nos últimos 12 meses" : `em ${lidoFaixa}`}. Clique num mês para ver a lista.
+            </p>
+            <div className="rl-lcols">
+              {colunasLidas.map((c) => {
+                const rot = MESES_CURTO[Number(c.k.slice(5, 7)) - 1];
+                const dica = c.fut ? `${rotMesAno(c.k)}: ainda não chegou` : `${rotMesAno(c.k)}: ${c.n} ${c.n === 1 ? "item lido" : "itens lidos"}`;
+                return (
+                  <button key={c.k} className={lidoMes === c.k ? "on" : ""} disabled={!c.n} title={dica} aria-label={dica}
+                          aria-expanded={c.n ? lidoMes === c.k : undefined} onClick={() => setLidoMes((m) => (m === c.k ? "" : c.k))}>
+                    <span className="col">
+                      <em>{c.n || ""}</em>
+                      <i style={{ height: `${(c.n / picoLidas) * 100}%` }} />
+                    </span>
+                    <span className="m">{rot}</span>
+                    {lidoFaixa === "12" && <span className="a">{c.k.slice(2, 4)}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <p className="rl-sub">Nenhuma leitura com data no recorte. Preencha “terminei em” ao concluir um item para ele entrar no gráfico.</p>
+        )}
+        {listaLida.length > 0 && (
+          <div className="rl-llista">
+            <div className="rl-cab" style={{ alignItems: "center" }}>
+              <b>{lidoMes === "sem" ? "Lidos sem data" : rotMesAno(lidoMes)} · {fmtN(listaLida.length)} {listaLida.length === 1 ? "item" : "itens"}</b>
+              <button className="btn btn-mini" onClick={() => setLidoMes("")}><X size={13} /> Fechar lista</button>
+            </div>
+            <div className="its">
+              {listaLida.map((i) => (
+                <button key={i.id} onClick={() => aoAbrirItem && aoAbrirItem(i)} title={i.titulo}>
+                  <span className="mini"><Capa item={i} src={capaDe ? capaDe(i) : i.capaUrl} /></span>
+                  <span className="tx">
+                    <b>{i.titulo}</b>
+                    <span>{[i.dataLeitura && `lido em ${dataCurta(i.dataLeitura)}`, i.editora, i.nota ? `nota ${i.nota}` : ""].filter(Boolean).join(" · ")}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {leituras.semData.length > 0 && (
+          <p className="rl-sub" style={{ fontSize: 12.5 }}>
+            {fmtN(leituras.semData.length)} {leituras.semData.length === 1 ? "item lido não tem" : "itens lidos não têm"} data e {leituras.semData.length === 1 ? "fica" : "ficam"} fora do gráfico.{" "}
+            {lidoMes !== "sem" && <button className="rl-link" onClick={() => setLidoMes("sem")}>Ver quais são</button>}
+          </p>
+        )}
+      </div>
+
       <div className="rl-duas">
         {/* pilha de leitura */}
         <div className="rl-card">
@@ -17714,25 +17828,6 @@ function Relatorios({ itens, colecoes, series, aoAbrirItem, aoIrParaSeries }) {
                 ))}
               </div>
             </>
-          )}
-          <span className="rl-rot" style={{ marginTop: 8 }}>Leituras concluídas, mês a mês</span>
-          {leituras.meses.length ? (
-            <>
-              <div className="rl-colunas" style={{ height: 70 }}>
-                {leituras.meses.map((x) => (
-                  <div className="c" key={x.k} title={`${rotMesAno(x.k)}: ${x.n} ${x.n === 1 ? "leitura" : "leituras"}`}>
-                    {x.n === leituras.pico && x.n > 0 && <em>{x.n}</em>}
-                    <i style={{ height: `${(x.n / leituras.pico) * 100}%`, background: "var(--ciano)" }} />
-                  </div>
-                ))}
-              </div>
-              <div className="rl-colunas-rot">{leituras.meses.map((x) => <span key={x.k}>{MESES_CURTO[Number(x.k.slice(5, 7)) - 1]}</span>)}</div>
-              <p className="rl-sub" style={{ fontSize: 12 }}>
-                {fmtN(leituras.total)} {leituras.total === 1 ? "leitura" : "leituras"} com data registrada. Preencher “terminei em” ao concluir alimenta este gráfico.
-              </p>
-            </>
-          ) : (
-            <p className="rl-sub" style={{ fontSize: 12 }}>Nenhuma leitura com data no recorte. Preencher “terminei em” ao concluir alimenta este gráfico.</p>
           )}
         </div>
       </div>
