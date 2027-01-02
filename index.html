@@ -280,10 +280,15 @@ const CSS = `
 .ordem-item{display:flex;gap:11px;align-items:center;padding:9px 11px;border-radius:10px;
   background:var(--tinta);border:1px solid var(--linha);}
 .ordem-pos{font-family:var(--mono);font-size:13px;color:var(--papel3);width:22px;text-align:center;flex-shrink:0;}
+.ordem-item.lido{border-color:rgba(111,207,151,.4);border-color:color-mix(in srgb,var(--verde) 40%,transparent);background:color-mix(in srgb,var(--verde) 8%,var(--tinta));}
+.ordem-item.lido .ordem-pos{color:var(--verde);display:flex;justify-content:center;}
+.ordem-item.lido .ordem-nome b{text-decoration:line-through;text-decoration-color:var(--verde);color:var(--papel2);}
+.ordem-item.lido .ordem-capa{opacity:.6;}
+.ordem-feitos{color:var(--verde);}
 .ordem-capa{width:36px;aspect-ratio:2/3;border-radius:3px;overflow:hidden;flex-shrink:0;background:var(--tinta3);}
 .ordem-capa img{width:100%;height:100%;object-fit:cover;display:block;}
 .ordem-nome{flex:1;min-width:0;}
-.ordem-nome b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ordem-nome b{font-size:13.5px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .ordem-nome small{font-family:var(--mono);font-size:10.5px;color:var(--papel3);letter-spacing:.03em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
 .ordem-acoes{display:flex;gap:3px;flex-shrink:0;}
@@ -291,6 +296,38 @@ const CSS = `
 .ordem-acoes button:hover:not(:disabled){background:var(--tinta3);color:var(--papel);}
 .ordem-acoes button:disabled{opacity:.25;cursor:default;}
 
+.ml-abrir{margin:0 0 18px;}
+.ml-grupos{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.ml-cols{max-height:250px;overflow-y:auto;border:1px solid var(--linha);border-radius:9px;margin:10px 0 14px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));}
+.ml-cols label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;cursor:pointer;min-width:0;}
+.ml-cols label:hover{background:var(--tinta3);}
+.ml-cols label.on{background:var(--tinta3);}
+.ml-cols input,.ml-ops input{margin-top:3px;flex-shrink:0;accent-color:var(--amarelo);}
+.ml-cols span{min-width:0;}
+.ml-cols b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;}
+.ml-cols small{font-size:12px;color:var(--papel2);}
+.ml-ops{display:flex;flex-wrap:wrap;gap:10px 20px;}
+.ml-ops label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer;}
+.ml-previa{display:flex;flex-direction:column;}
+.ml-mes{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--linha);}
+.ml-mes > span{font-family:var(--mono);font-size:12px;color:var(--amarelo);padding-top:2px;}
+.ml-mes p{margin:0 0 4px;font-size:13.5px;line-height:1.4;}
+.ml-mes p:last-child{margin-bottom:0;}
+.ml-mes small{color:var(--papel2);font-size:12px;}
+.ml-modo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ml-modo > div{display:flex;gap:7px;}
+.ml-eds{display:flex;flex-direction:column;gap:9px;min-width:0;}
+.ml-eds > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 16px;align-items:baseline;}
+.ml-eds b{font-size:13.5px;font-weight:600;line-height:1.35;}
+.ml-eds > div > span{display:flex;flex-direction:column;gap:3px;min-width:0;grid-column:2;}
+.ml-eds button{display:flex;gap:7px;align-items:baseline;text-align:left;font-size:13px;line-height:1.35;color:var(--papel2);padding:0;min-width:0;}
+.ml-eds button:hover{color:var(--papel);text-decoration:underline;text-underline-offset:2px;}
+.ml-eds button em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--papel3);min-width:18px;flex-shrink:0;}
+.ml-eds button svg{color:var(--verde);width:18px;flex-shrink:0;align-self:center;}
+.ml-eds .lido b{text-decoration:line-through;text-decoration-color:var(--verde);color:var(--papel2);}
+.ml-barra{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 16px;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;}
+.ml-barra span{flex:1 1 200px;font-size:13px;color:var(--papel2);}
 .card-titulo{font-family:var(--disp);font-size:14px;font-weight:600;line-height:1.25;letter-spacing:-.01em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .card-sub{font-family:var(--mono);font-size:10px;color:var(--papel3);text-transform:uppercase;letter-spacing:.07em;
@@ -1766,6 +1803,10 @@ button.rl-bar:hover .nome{color:var(--papel);}
 .rl-link{color:var(--ciano);text-decoration:underline;text-underline-offset:2px;font-size:inherit;padding:0;}
 @media (max-width:760px){
   .rl-lcols{gap:2px;}
+  .ml-mes{grid-template-columns:1fr;gap:6px;}
+  .ml-eds > div{grid-template-columns:1fr;}
+  .ml-eds > div > span{grid-column:1;}
+  .ml-eds button{padding:3px 0;}
   .rl-lcols .col{height:120px;}
   .rl-llista .its{max-height:none;}
   .parc-rot{min-width:0;width:100%;}
@@ -1837,7 +1878,7 @@ const ORDENS = [
 /* Versão do arquivo. A data é a da última alteração; o número sobe a cada
    entrega. Serve para você saber qual cópia está aberta quando houver mais
    de uma na pasta de downloads. */
-const VERSAO = { numero: "3.41", data: "01/01/2027", nota: "Relatórios: o que você leu, mês a mês, com a lista de cada mês" };
+const VERSAO = { numero: "3.42", data: "01/01/2027", nota: "Listas montadas sozinhas pela ordem de publicação original das coleções" };
 
 const CHAVE = "acervo:v2:dados";
 const CHAVE_V1 = "acervo:v1:itens";
@@ -8207,6 +8248,7 @@ function Acervo() {
   }, [ordemSerie]);
   const [listaEditando, setListaEditando] = useState(null);
   const [listaAberta, setListaAberta] = useState(null);
+  const [listaMontando, setListaMontando] = useState(null); // {} = nova | lista = mudar as coleções dela
   const [importando, setImportando] = useState(false);
   const [trocaEditora, setTrocaEditora] = useState(null);
   const [arquivo, setArquivo] = useState(null);
@@ -9044,14 +9086,20 @@ function Acervo() {
     avisar(`Lista “${lista.nome}” apagada. Os itens continuam no acervo.`);
   };
 
+  // nas listas automáticas, o que foi tirado ou movido à mão fica anotado para o "Atualizar" respeitar
+  const notarNaReceita = (l, mudar) => (l.auto ? { ...l, auto: { ...l.auto, ...mudar(l.auto) } } : l);
   const adicionarItemALista = (listaId, itemId) => {
-    setListas((p) => p.map((l) => (l.id === listaId && !l.itens.includes(itemId) ? { ...l, itens: [...l.itens, itemId] } : l)));
-    setListaAberta((l) => (l && l.id === listaId && !l.itens.includes(itemId) ? { ...l, itens: [...l.itens, itemId] } : l));
+    const incluir = (l) => (l && l.id === listaId && !l.itens.includes(itemId)
+      ? notarNaReceita({ ...l, itens: [...l.itens, itemId] }, (a) => ({ tirados: (a.tirados || []).filter((x) => x !== itemId) })) : l);
+    setListas((p) => p.map(incluir));
+    setListaAberta(incluir);
   };
 
   const tirarItemDaLista = (listaId, itemId) => {
-    setListas((p) => p.map((l) => (l.id === listaId ? { ...l, itens: l.itens.filter((id) => id !== itemId) } : l)));
-    setListaAberta((l) => (l && l.id === listaId ? { ...l, itens: l.itens.filter((id) => id !== itemId) } : l));
+    const tirar = (l) => (l && l.id === listaId
+      ? notarNaReceita({ ...l, itens: l.itens.filter((id) => id !== itemId) }, (a) => ({ tirados: [...new Set([...(a.tirados || []), itemId])] })) : l);
+    setListas((p) => p.map(tirar));
+    setListaAberta(tirar);
   };
 
   const moverItemNaLista = (listaId, indice, direcao) => {
@@ -9059,8 +9107,9 @@ function Acervo() {
       const arr = [...l.itens];
       const j = indice + direcao;
       if (j < 0 || j >= arr.length) return l;
+      const movido = arr[indice];
       [arr[indice], arr[j]] = [arr[j], arr[indice]];
-      return { ...l, itens: arr };
+      return notarNaReceita({ ...l, itens: arr }, (a) => ({ semData: (a.semData || []).filter((x) => x !== movido) }));
     };
     setListas((p) => p.map((l) => (l.id === listaId ? mover(l) : l)));
     setListaAberta((l) => (l && l.id === listaId ? mover(l) : l));
@@ -9167,7 +9216,7 @@ function Acervo() {
     setArquivo(null); setPermPendente(false); setSalvoEm(null);
     setAberto(null); setEditando(null);
     setColAberta(null); setColEditando(null);
-    setListaAberta(null); setListaEditando(null);
+    setListaAberta(null); setListaEditando(null); setListaMontando(null);
     setImportando(false); setModalArquivo(false); setModalReset(false);
     setMetaSeries([]); setSerieAberta(null); setSerieEditando(null);
     setEventos([]); setEras([]); setLinhasTempo([]); setLinhaAberta(null); setGruposSerie([]); setGruposAbertos([]); setVincPanini([]);
@@ -10964,6 +11013,13 @@ function Acervo() {
         )}
       </div>
 
+      {/* fora da barra de filtros, que no celular fica recolhida */}
+      {emListas && !carregando && listas.length > 0 && colecoes.length > 0 && (
+        <div className="ml-abrir">
+          <button className="btn" onClick={() => setListaMontando({})}><Calendar size={15} /> Montar pela publicação original</button>
+        </div>
+      )}
+
       {permPendente && (
         <div className="faixa-perm">
           <TriangleAlert size={15} />
@@ -11375,6 +11431,9 @@ function Acervo() {
                 >
                   <Plus size={15} /> {emColecoes ? "Criar coleção" : emListas ? "Criar lista" : "Adicionar item"}
                 </button>
+              )}
+              {emListas && !temFiltro && colecoes.length > 0 && (
+                <button className="btn" onClick={() => setListaMontando({})}><Calendar size={15} /> Montar pela publicação original</button>
               )}
             </div>
           )}
@@ -11836,10 +11895,24 @@ function Acervo() {
         />
       )}
 
-      {listaAberta && !listaEditando && (
+      {listaMontando && (
+        <MontarLista
+          inicial={listaMontando}
+          itens={itens}
+          colecoes={colecoes}
+          aoSalvar={(l) => { salvarListaLeitura(l); setListaMontando(null); setListaAberta(l); }}
+          aoFechar={() => setListaMontando(null)}
+          aoAvisar={avisar}
+        />
+      )}
+
+      {listaAberta && !listaEditando && !listaMontando && (
         <DetalheListaLeitura
           lista={listaAberta}
           itens={itens}
+          colecoes={colecoes}
+          aoAtualizar={(l) => salvarListaLeitura(l)}
+          aoMudarColecoes={() => setListaMontando(listaAberta)}
           capaDe={capaDe}
           aoFechar={() => setListaAberta(null)}
           aoEditar={() => setListaEditando(listaAberta)}
@@ -16844,6 +16917,256 @@ function DetalheColecao({ col, itens, capaDe, aoFechar, aoEditar, aoRemover, aoA
    Uma ordem de leitura pode cruzar coleções, editoras e tipos —
    é só uma sequência de itens que já existem no acervo.
    ══════════════════════════════════════════════════════════════ */
+/* ─── lista pela publicação original ───
+   Junta os volumes das coleções escolhidas e põe na ordem em que as histórias
+   saíram lá fora.
+   - O mês do volume é o da PRIMEIRA história dele, não o da mais antiga: as
+     revistas trazem histórias velhas de complemento, que jogariam um volume de
+     2025 para 2019.
+   - A sequência dos volumes de cada coleção é mantida: se o 6 é mais antigo
+     que o 5, ele fica logo depois do 5. Coletâneas avulsas (Eaglemoss), em que
+     o número não segue a data, ficam de fora dessa regra: manter a sequência
+     delas empurraria quase tudo para o fim.
+   A lista guarda a receita em "auto", para encaixar volumes novos depois. */
+function mesOriginal(item) {
+  for (const o of originaisDe(item)) {
+    for (const txt of [o.edicoesTexto, o.data]) {
+      const t = String(txt || "");
+      const meses = [...t.matchAll(/(\d{1,2})\/(\d{4})/g)].map((m) => `${m[2]}-${m[1].padStart(2, "0")}`).sort();
+      if (meses.length) return meses[0];
+      // em edicoesTexto só vale ano entre parênteses: "1999" solto pode ser número de edição
+      const anos = (txt === o.edicoesTexto ? [...t.matchAll(/\((\d{4})\)/g)].map((m) => m[1]) : t.match(/\b\d{4}\b/g) || []).sort();
+      if (anos.length) return anos[0];
+    }
+  }
+  return "";
+}
+const rotPublicacao = (k) => (k.length > 4 ? rotMesAno(k) : k);
+
+function ordenarPorPublicacao(itens, colecoes, auto) {
+  const usados = new Set();
+  const linhas = [], semData = [];
+  const avulsas = [];
+  const cols = auto.colecoes.map((id) => colecoes.find((c) => c.id === id)).filter(Boolean)
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  for (const col of cols) {
+    const meus = itens.filter((i) => !usados.has(i.id) && (i.colecoes || []).includes(col.id)
+      && (auto.desejos || i.lista === "estante"))
+      .sort((a, b) => (a.volume ?? 1e6) - (b.volume ?? 1e6) || a.titulo.localeCompare(b.titulo, "pt-BR"));
+    const comMes = [];
+    for (const i of meus) {
+      usados.add(i.id);
+      const mes = mesOriginal(i);
+      if (mes) comMes.push({ i, mes, pos: mes, col: col.nome }); else semData.push({ i, mes: "", col: col.nome });
+    }
+    if (auto.manterVol) {
+      const seq = comMes.filter((l) => l.i.volume != null);
+      const voltas = seq.filter((l, n) => n > 0 && l.mes < seq[n - 1].mes).length;
+      if (seq.length > 2 && voltas / (seq.length - 1) > 1 / 3) avulsas.push(col.nome);
+      else {
+        let ultimo = "";
+        for (const l of seq) { if (l.mes < ultimo) l.pos = ultimo; ultimo = l.pos; }
+      }
+    }
+    linhas.push(...comMes);
+  }
+  const lido = (l) => auto.pularLidos && l.i.leitura === "lido";
+  linhas.sort((a, b) => a.pos.localeCompare(b.pos) || a.col.localeCompare(b.col, "pt-BR")
+    || (a.i.volume ?? 1e6) - (b.i.volume ?? 1e6) || a.i.titulo.localeCompare(b.i.titulo, "pt-BR"));
+  return { linhas: linhas.filter((l) => !lido(l)), semData: semData.filter((l) => !lido(l)), avulsas };
+}
+
+/* Encaixa numa lista já salva o que apareceu depois, sem mexer no que foi
+   arrumado à mão: cada volume novo entra logo depois do que vem antes dele na
+   ordem de publicação. O que você tirou da lista não volta. */
+function encaixarNaLista(lista, itens, colecoes) {
+  const auto = lista.auto;
+  // os já lidos contam para achar o lugar (seguem na lista), mas não entram como novos
+  const r = ordenarPorPublicacao(itens, colecoes, { ...auto, pularLidos: false });
+  const pular = new Set(auto.pularLidos ? itens.filter((i) => i.leitura === "lido").map((i) => i.id) : []);
+  const ordem = [...r.linhas, ...r.semData].map((l) => l.i.id);
+  const tirados = new Set(auto.tirados || []);
+  const comMes = new Set(r.linhas.map((l) => l.i.id));
+  // estavam no fim por falta de data e agora têm: entram no lugar certo
+  const ganharam = new Set((auto.semData || []).filter((id) => comMes.has(id) && lista.itens.includes(id)));
+  const saida = lista.itens.filter((id) => !ganharam.has(id));
+  const novos = ordem.filter((id) => !saida.includes(id) && !tirados.has(id) && (!pular.has(id) || ganharam.has(id)));
+  for (const id of novos) {
+    if (!comMes.has(id)) { saida.push(id); continue; }
+    let n = ordem.indexOf(id) - 1;
+    while (n >= 0 && !saida.includes(ordem[n])) n--;
+    saida.splice(n >= 0 ? saida.indexOf(ordem[n]) + 1 : 0, 0, id);
+  }
+  const semData = r.semData.map((l) => l.i.id).filter((id) => saida.includes(id)
+    && (novos.includes(id) || (auto.semData || []).includes(id)));
+  return { lista: { ...lista, itens: saida, auto: { ...auto, semData } }, novos: novos.length };
+}
+
+/* A mesma lista vista pelas edições originais: mês a mês, o que saiu lá fora e
+   em qual volume seu está. Uma edição que aparece em dois volumes vira uma
+   linha só, com os dois. */
+function edicoesDaLista(membros) {
+  const porChave = new Map();
+  const por = (mes, serie, num, item, pos) => {
+    const k = `${mes}|${serie}|${num}`;
+    if (!porChave.has(k)) porChave.set(k, { k, mes, serie, num, em: [] });
+    const l = porChave.get(k);
+    if (!l.em.some((e) => e.item.id === item.id)) l.em.push({ item, pos });
+  };
+  membros.forEach((item, n) => {
+    const origs = originaisDe(item);
+    if (!origs.length) por("", "", item.id, item, n + 1);
+    for (const o of origs) {
+      // data só serve para a edição quando o original é uma edição só (ou obra única)
+      const dataO = [...String(o.data || "").matchAll(/(?:(\d{1,2})\/)?\b(\d{4})\b/g)].map((m) => (m[1] ? `${m[2]}-${m[1].padStart(2, "0")}` : m[2]));
+      const pedacos = [...String(o.edicoesTexto || "").matchAll(/([^,()]+?)\s*(?:\(([^)]*)\))?\s*(?:,|$)/g)].filter((m) => m[1].trim());
+      if (!pedacos.length) { por(dataO[0] || "", o.serie, "", item, n + 1); continue; }
+      for (const [, num, data] of pedacos) {
+        const d = String(data || "").match(/(?:(\d{1,2})\/)?(\d{4})/);
+        const unica = pedacos.length === 1 && dataO.length === 1 && !/[-–]/.test(num.trim());
+        por(d ? (d[1] ? `${d[2]}-${d[1].padStart(2, "0")}` : d[2]) : unica ? dataO[0] : "", o.serie, num.trim(), item, n + 1);
+      }
+    }
+  });
+  const numero = (t) => { const m = String(t).match(/\d+(\.\d+)?/); return m ? Number(m[0]) : 0; };
+  const meses = new Map();
+  for (const l of [...porChave.values()].sort((a, b) => (a.mes || "9999-99").localeCompare(b.mes || "9999-99")
+    || a.serie.localeCompare(b.serie, "pt-BR") || numero(a.num) - numero(b.num))) {
+    if (!meses.has(l.mes)) meses.set(l.mes, []);
+    meses.get(l.mes).push(l);
+  }
+  return [...meses.entries()];
+}
+const CHAVE_MODO_LISTA = "acervo:modo-lista";
+
+function MontarLista({ inicial, itens, colecoes, aoSalvar, aoFechar, aoAvisar }) {
+  const editando = !!(inicial && inicial.auto);
+  const [nome, setNome] = useState(editando ? inicial.nome : "");
+  const [auto, setAuto] = useState(editando ? { ...inicial.auto } : { colecoes: [], desejos: false, pularLidos: true, manterVol: true });
+  const [busca, setBusca] = useState("");
+
+  const opcoes = useMemo(() => {
+    const n = new Map();
+    for (const i of itens) for (const c of i.colecoes || []) {
+      if (!auto.desejos && i.lista !== "estante") continue;
+      const x = n.get(c) || { total: 0, com: 0 };
+      x.total++; if (mesOriginal(i)) x.com++;
+      n.set(c, x);
+    }
+    return colecoes.filter((c) => n.has(c.id) || auto.colecoes.includes(c.id))
+      .map((c) => ({ c, ...(n.get(c.id) || { total: 0, com: 0 }) }))
+      .sort((a, b) => a.c.nome.localeCompare(b.c.nome, "pt-BR"));
+  }, [itens, colecoes, auto.desejos, auto.colecoes]);
+  const grupos = [...new Set(opcoes.map((o) => (o.c.grupo || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const simples = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const q = simples(busca);
+  const visiveis = opcoes.filter((o) => !q || simples(`${o.c.nome} ${o.c.grupo || ""}`).includes(q));
+  const tem = (id) => auto.colecoes.includes(id);
+  const trocar = (ids) => setAuto((p) => {
+    const todas = ids.every((id) => p.colecoes.includes(id));
+    return { ...p, colecoes: todas ? p.colecoes.filter((id) => !ids.includes(id)) : [...new Set([...p.colecoes, ...ids])] };
+  });
+
+  const r = useMemo(() => ordenarPorPublicacao(itens, colecoes, auto), [itens, colecoes, auto]);
+  const total = r.linhas.length + r.semData.length;
+  const porMes = [];
+  for (const l of r.linhas) {
+    const u = porMes[porMes.length - 1];
+    if (u && u.k === l.pos) u.ls.push(l); else porMes.push({ k: l.pos, ls: [l] });
+  }
+
+  const salvar = () => {
+    if (!nome.trim()) return aoAvisar("Dê um nome à lista.");
+    if (!total) return aoAvisar("Marque ao menos uma coleção com volumes para ler.");
+    if (!editando) {
+      aoSalvar({ ...listaLeituraVazia(), nome: nome.trim(), itens: [...r.linhas, ...r.semData].map((l) => l.i.id),
+        auto: { ...auto, tirados: [], semData: r.semData.map((l) => l.i.id) } });
+      return;
+    }
+    // coleção desmarcada: saem só os volumes que vieram dela
+    const antes = inicial.auto.colecoes, porId = new Map(itens.map((i) => [i.id, i]));
+    const ficam = inicial.itens.filter((id) => {
+      const cs = (porId.get(id) || {}).colecoes || [];
+      return !cs.some((c) => antes.includes(c)) || cs.some((c) => auto.colecoes.includes(c));
+    });
+    aoSalvar(encaixarNaLista({ ...inicial, nome: nome.trim(), itens: ficam, auto }, itens, colecoes).lista);
+  };
+
+  return (
+    <Modal
+      titulo={editando ? "Mudar coleções da lista" : "Montar pela publicação original"}
+      aoFechar={aoFechar}
+      protegido
+      rodape={<>
+        <button className="btn btn-primario" onClick={salvar}><Check size={15} /> {editando ? "Salvar" : "Criar lista"}{total > 0 && !editando ? ` (${total})` : ""}</button>
+        <button className="btn" onClick={aoFechar}>Cancelar</button>
+      </>}
+    >
+      <div className="campo largo" style={{ marginBottom: 18 }}>
+        <label>Nome da lista</label>
+        <input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nova fase da DC" />
+      </div>
+
+      <p className="secao-tit">Coleções ({auto.colecoes.length} {auto.colecoes.length === 1 ? "marcada" : "marcadas"})</p>
+      {grupos.length > 0 && (
+        <div className="ml-grupos">
+          {grupos.map((g) => {
+            const ids = opcoes.filter((o) => (o.c.grupo || "").trim() === g).map((o) => o.c.id);
+            return <button key={g} className={`pilula ${ids.every(tem) ? "ativo" : ""}`} onClick={() => trocar(ids)}>{g} <em>{ids.length}</em></button>;
+          })}
+        </div>
+      )}
+      <div className="busca" style={{ maxWidth: "100%" }}>
+        <Search size={15} />
+        <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar coleção…" aria-label="Buscar coleção" />
+      </div>
+      <div className="ml-cols">
+        {visiveis.map(({ c, total: t, com }) => (
+          <label key={c.id} className={tem(c.id) ? "on" : ""}>
+            <input type="checkbox" checked={tem(c.id)} onChange={() => trocar([c.id])} />
+            <span><b>{c.nome}</b><small>{t} {t === 1 ? "volume" : "volumes"}{com < t ? ` · ${t - com} sem data original` : ""}</small></span>
+          </label>
+        ))}
+        {!visiveis.length && <p className="dica" style={{ padding: 12 }}>Nenhuma coleção com esse nome.</p>}
+      </div>
+
+      <div className="ml-ops">
+        <label><input type="checkbox" checked={auto.pularLidos} onChange={(e) => setAuto({ ...auto, pularLidos: e.target.checked })} /> Pular o que já li</label>
+        <label><input type="checkbox" checked={auto.desejos} onChange={(e) => setAuto({ ...auto, desejos: e.target.checked })} /> Incluir os desejos</label>
+        <label><input type="checkbox" checked={auto.manterVol} onChange={(e) => setAuto({ ...auto, manterVol: e.target.checked })} /> Manter a sequência dos volumes de cada coleção</label>
+      </div>
+
+      {auto.colecoes.length > 0 && (
+        <div className="secao">
+          <p className="secao-tit">{editando ? "Ordem pela publicação" : "Prévia"}: {total} {total === 1 ? "volume" : "volumes"}</p>
+          {editando && <p className="dica" style={{ marginBottom: 10 }}>O que você arrumou à mão fica onde está. Só os volumes novos entram, no lugar deles nesta ordem.</p>}
+          {auto.manterVol && r.avulsas.length > 0 && (
+            <p className="dica" style={{ marginBottom: 10 }}>
+              Ordenada só pela data, porque a numeração não segue a publicação original: {r.avulsas.join(", ")}.
+            </p>
+          )}
+          <div className="ml-previa">
+            {porMes.map((m) => (
+              <div key={m.k} className="ml-mes">
+                <span>{rotPublicacao(m.k)}</span>
+                <div>{m.ls.map((l) => (
+                  <p key={l.i.id}>{l.i.titulo}{l.pos !== l.mes && <small> publicado em {rotPublicacao(l.mes)}, mantido na sequência</small>}</p>
+                ))}</div>
+              </div>
+            ))}
+            {r.semData.length > 0 && (
+              <div className="ml-mes">
+                <span>sem data</span>
+                <div>{r.semData.map((l) => <p key={l.i.id}>{l.i.titulo}</p>)}</div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
 function CardListaLeitura({ lista, itens, capaDe, aoAbrir, indice }) {
   const membros = lista.itens.map((id) => itens.find((i) => i.id === id)).filter(Boolean);
   const capaPersonalizada = capaDe(lista);
@@ -16964,9 +17287,15 @@ function FormListaLeitura({ inicial, capaAtual, aoSalvar, aoFechar, aoAvisar }) 
   );
 }
 
-function DetalheListaLeitura({ lista, itens, capaDe, aoFechar, aoEditar, aoRemover, aoAbrirItem, aoAdicionar, aoTirar, aoMover }) {
+function DetalheListaLeitura({ lista, itens, colecoes, capaDe, aoFechar, aoEditar, aoRemover, aoAbrirItem, aoAdicionar, aoTirar, aoMover, aoAtualizar, aoMudarColecoes }) {
+  const [modo, setModo] = useState(() => { try { return localStorage.getItem(CHAVE_MODO_LISTA) || "volumes"; } catch (e) { return "volumes"; } });
+  const trocarModo = (m) => { setModo(m); try { localStorage.setItem(CHAVE_MODO_LISTA, m); } catch (e) { /* só não lembra */ } };
+  const encaixe = useMemo(() => (lista.auto ? encaixarNaLista(lista, itens, colecoes) : null), [lista, itens, colecoes]);
   const [busca, setBusca] = useState("");
   const membros = lista.itens.map((id) => itens.find((i) => i.id === id)).filter(Boolean);
+
+  const meses = modo === "edicoes" ? edicoesDaLista(membros) : [];
+  const nLidos = membros.filter((m) => m.leitura === "lido").length;
 
   const candidatos = useMemo(() => {
     const q = busca.trim().toLowerCase();
@@ -16994,27 +17323,66 @@ function DetalheListaLeitura({ lista, itens, capaDe, aoFechar, aoEditar, aoRemov
         {lista.nome}
       </h3>
       <p className="autor" style={{ margin: "0 0 14px" }}>
-        {membros.length} {membros.length === 1 ? "item" : "itens"} nesta ordem
+        {membros.length} {membros.length === 1 ? "item" : "itens"} nesta ordem{nLidos > 0 && <span className="ordem-feitos"> · {nLidos} {nLidos === 1 ? "lido" : "lidos"}</span>}
       </p>
+      {lista.auto && (
+        <div className="ml-barra">
+          <span>{encaixe.novos > 0
+            ? `${encaixe.novos} ${encaixe.novos === 1 ? "volume novo para encaixar" : "volumes novos para encaixar"}`
+            : "Pela publicação original, em dia com as coleções"}</span>
+          {encaixe.novos > 0 && <button className="btn btn-mini btn-primario" onClick={() => aoAtualizar(encaixe.lista)}><RefreshCw size={13} /> Atualizar</button>}
+          <button className="btn btn-mini" onClick={aoMudarColecoes}><Package size={13} /> Mudar coleções</button>
+        </div>
+      )}
       {lista.notas && <div className="notas" style={{ marginBottom: 16 }}>{lista.notas}</div>}
 
       <div className="secao" style={{ marginTop: 0, paddingTop: 0, borderTop: "none" }}>
-        <p className="secao-tit">Ordem de leitura</p>
-        {membros.length === 0 ? (
+        <div className="ml-modo">
+          <p className="secao-tit" style={{ margin: 0 }}>{modo === "edicoes" ? "Edições originais, mês a mês" : "Ordem de leitura"}</p>
+          {membros.length > 0 && (
+            <div role="group" aria-label="Como ver a lista">
+              <button className={`pilula ${modo !== "edicoes" ? "ativo" : ""}`} aria-pressed={modo !== "edicoes"} onClick={() => trocarModo("volumes")}>Meus volumes</button>
+              <button className={`pilula ${modo === "edicoes" ? "ativo" : ""}`} aria-pressed={modo === "edicoes"} onClick={() => trocarModo("edicoes")}>Edições originais</button>
+            </div>
+          )}
+        </div>
+        {modo === "edicoes" && membros.length > 0 ? (
+          <div className="ml-previa">
+            {meses.map(([mes, ls]) => (
+              <div key={mes || "sem"} className="ml-mes">
+                <span>{mes ? rotPublicacao(mes) : "sem data"}</span>
+                <div className="ml-eds">
+                  {ls.map((l) => (
+                    <div key={l.k} className={l.em.some((e) => e.item.leitura === "lido") ? "lido" : ""}>
+                      {l.serie && <b>{l.serie}{l.num ? ` #${l.num}` : ""}</b>}
+                      <span>
+                        {l.em.map((e) => (
+                          <button key={e.item.id} onClick={() => aoAbrirItem(e.item)}>
+                            {e.item.leitura === "lido" ? <Check size={12} aria-label="Lido" /> : <em>{e.pos}</em>}{e.item.titulo}
+                          </button>
+                        ))}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : membros.length === 0 ? (
           <p className="dica">Ainda sem itens. Use a busca abaixo para montar a sequência.</p>
         ) : (
           <div className="ordem-lista">
             {membros.map((m, i) => (
-              <div className="ordem-item" key={m.id}>
-                <span className="ordem-pos">{i + 1}</span>
+              <div className={`ordem-item ${m.leitura === "lido" ? "lido" : ""}`} key={m.id}>
+                <span className="ordem-pos" title={m.leitura === "lido" ? `${i + 1}º da lista, já lido` : undefined}>{m.leitura === "lido" ? <Check size={17} aria-label="Lido" /> : i + 1}</span>
                 <button className="ordem-capa" onClick={() => aoAbrirItem(m)} title={m.titulo} style={{ padding: 0, border: "none" }}>
                   <Capa item={m} src={capaDe(m)} />
                 </button>
                 <div className="ordem-nome">
                   <b>{m.titulo}</b>
-                  <small>{[m.editora, m.volume != null ? `vol. ${m.volume}` : ""].filter(Boolean).join(" · ")}</small>
+                  <small>{[lista.auto && (mesOriginal(m) ? `original de ${rotPublicacao(mesOriginal(m))}` : "sem data original"), m.lista === "desejos" && lista.auto && "desejo", m.editora, !lista.auto && m.volume != null ? `vol. ${m.volume}` : ""].filter(Boolean).join(" · ")}</small>
                 </div>
-                {m.lista === "estante" && m.leitura && m.leitura !== "nao_lido" && (
+                {m.lista === "estante" && m.leitura && m.leitura !== "nao_lido" && m.leitura !== "lido" && (
                   <span className="pt" style={{ background: (LEITURAS.find((l) => l.v === m.leitura) || {}).cor, flexShrink: 0 }} />
                 )}
                 <div className="ordem-acoes">
